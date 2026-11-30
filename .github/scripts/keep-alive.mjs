@@ -2,6 +2,9 @@
 // veille, une lecture en base par l'API Supabase, puis une connexion de client à PowerSync.
 // Supabase compte les requêtes en base, PowerSync les connexions de clients : une simple requête
 // HTTP sans session ne suffit ni à l'un ni à l'autre.
+//
+// PowerSync relève le nombre de connexions ouvertes toutes les 5 minutes : une connexion fermée
+// entre deux relevés n'est jamais comptée. Le flux reste donc ouvert 6 minutes.
 
 const need = (name) => {
   const value = process.env[name];
@@ -39,8 +42,11 @@ await request('Lecture', `${supabaseUrl}/rest/v1/category?select=id&limit=1`, {
 });
 console.log('Supabase : lecture en base faite');
 
-// Le flux reste ouvert tant que le client écoute : la première ligne reçue prouve la connexion.
-const stream = await request('Synchro', `${powersyncUrl}/sync/stream`, {
+const HOLD_MS = 6 * 60_000;
+const held = new Error('Synchro : durée atteinte');
+const sync = new AbortController();
+const connecting = setTimeout(() => sync.abort(new Error('Synchro : pas de réponse')), TIMEOUT_MS);
+const stream = await fetch(`${powersyncUrl}/sync/stream`, {
   method: 'POST',
   headers: {
     authorization: `Token ${token}`,
@@ -53,9 +59,27 @@ const stream = await request('Synchro', `${powersyncUrl}/sync/stream`, {
     raw_data: true,
     client_id: 'keep-alive',
   }),
+  signal: sync.signal,
 });
-const reader = stream.body.getReader();
-const { done } = await reader.read();
-await reader.cancel();
-if (done) throw new Error('Synchro : flux fermé sans rien envoyer');
+clearTimeout(connecting);
+if (!stream.ok) {
+  throw new Error(`Synchro : HTTP ${stream.status} ${(await stream.text()).slice(0, 200)}`);
+}
 console.log('PowerSync : client connecté');
+
+const opened = Date.now();
+setTimeout(() => sync.abort(held), HOLD_MS);
+const reader = stream.body.getReader();
+try {
+  for (;;) {
+    const { done } = await reader.read();
+    if (done) {
+      throw new Error(
+        `Synchro : flux fermé au bout de ${Math.round((Date.now() - opened) / 1000)} s`,
+      );
+    }
+  }
+} catch (error) {
+  if (sync.signal.reason !== held) throw error;
+}
+console.log(`PowerSync : connexion tenue ${HOLD_MS / 60_000} minutes`);
