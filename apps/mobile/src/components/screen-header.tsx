@@ -1,7 +1,6 @@
-import { CaretLeft } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
-import { Glyph } from './icons';
+import { CaretLeft, Glyph } from './icons';
 import { Pressable } from './pressable';
 import { Text } from './text';
 
@@ -73,7 +72,7 @@ export function ScreenHeader({
       small
       onPress={onBack}
       accessibilityLabel="Retour"
-      className="min-h-control-sm justify-center"
+      className="min-h-control-sm min-w-control-sm justify-center"
     >
       <Glyph icon={CaretLeft} />
     </Pressable>

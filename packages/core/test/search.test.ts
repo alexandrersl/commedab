@@ -83,25 +83,82 @@ describe('recherche du panneau Ajouter (specs techniques 7.5)', () => {
       'catalogue:Lait demi-écrémé',
       'recette:Riz au lait',
       'produit:Lait d’amande',
-      'catalogue:Chocolat au lait',
       'catalogue:Lait de coco',
+      'catalogue:Chocolat au lait',
       'créer:Lait demi-écrémé<lait-demi-ecreme',
       'créer la recette:lait',
     ]);
   });
 
-  it('place un début de mot devant un nom qui contient la requête, puis les plus achetés', () => {
+  it('place le début du nom devant un début de mot, devant un nom qui contient la requête', () => {
     const products = [
       product('a', 'Volaille', { purchaseCount: 9 }),
       product('b', 'Ail', { purchaseCount: 2 }),
       product('c', 'Gousses d’ail', { purchaseCount: 5 }),
     ];
     expect(labels(search({ query: 'ai', products, catalog: [] }))).toEqual([
-      'produit:Gousses d’ail',
       'produit:Ail',
+      'produit:Gousses d’ail',
       'produit:Volaille',
       'créer:ai',
     ]);
+  });
+
+  it('départage par le nombre d’achats, puis par le nom', () => {
+    const products = [
+      product('a', 'Pommes', { purchaseCount: 1 }),
+      product('b', 'Pommes de terre', { purchaseCount: 4 }),
+      product('c', 'Pomelo', { purchaseCount: 1 }),
+    ];
+    expect(labels(search({ query: 'pom', products, catalog: [] }))).toEqual([
+      'produit:Pommes de terre',
+      'produit:Pomelo',
+      'produit:Pommes',
+      'créer:pom',
+    ]);
+  });
+
+  it('ne cherche dans un alias que des débuts de mot', () => {
+    const viande = parseCatalog([
+      {
+        id: 'viande-hachee',
+        name: 'Viande hachée',
+        aliases: ['boeuf hache'],
+        category_key: 'viande-poisson-traiteur',
+        unit_label: 'barquette',
+      },
+    ]);
+    expect(labels(search({ query: 'oeuf', products: [], catalog: viande }))).toEqual([
+      'créer:oeuf',
+    ]);
+    expect(labels(search({ query: 'hach', products: [], catalog: viande }))).toEqual([
+      'catalogue:Viande hachée',
+      'créer:hach',
+    ]);
+    expect(labels(search({ query: 'boe', products: [], catalog: viande }))).toEqual([
+      'catalogue:Viande hachée',
+      'créer:boe',
+    ]);
+  });
+
+  it('retrouve un produit par les alias de l’entrée dont il est tiré', () => {
+    const products = [
+      product('p', 'Papier toilette', { catalogEntryId: 'papier-toilette' }),
+      product('q', 'Pâtes'),
+    ];
+    const results = search({ query: 'pq', products, catalog });
+    expect(labels(results)).toEqual(['produit:Papier toilette', 'créer:pq']);
+    expect(submitResult(results)).toMatchObject({ kind: 'product', product: { id: 'p' } });
+  });
+
+  it('préfère le produit que la requête nomme à celui qu’un alias désigne', () => {
+    const products = [
+      product('p', 'Sopalin', { catalogEntryId: 'papier-toilette' }),
+      product('q', 'PQ'),
+    ];
+    const results = search({ query: 'pq', products, catalog });
+    expect(labels(results)).toEqual(['produit:PQ', 'produit:Sopalin']);
+    expect(submitResult(results)).toMatchObject({ product: { id: 'q' } });
   });
 
   it('ignore casse, accents et ponctuation, et cherche dans les alias', () => {

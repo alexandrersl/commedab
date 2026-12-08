@@ -1,12 +1,11 @@
 import { normalizeName } from '@commedab/core';
 import type { ProductRecord } from '@commedab/data';
 import { router } from 'expo-router';
-import { Archive, Basket, CaretDown, CaretRight, CaretUp } from 'phosphor-react-native';
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { Button } from '../../components/button';
 import { CardList, type CardEntry } from '../../components/card-list';
-import { Glyph } from '../../components/icons';
+import { Archive, Basket, CaretDown, CaretRight, CaretUp, Glyph } from '../../components/icons';
 import { ListRow, SectionHeader } from '../../components/list-row';
 import { Pressable } from '../../components/pressable';
 import { Screen } from '../../components/screen';

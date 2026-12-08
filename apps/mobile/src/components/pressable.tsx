@@ -27,6 +27,9 @@ function pointOf(event: GestureResponderEvent): { x: number; y: number } | null 
   return typeof pageX === 'number' && typeof pageY === 'number' ? { x: pageX, y: pageY } : null;
 }
 
+/** Sur le web, `hitSlop` est sans effet : `global.css` étend la zone de ce qui porte `data-tap`. */
+const SMALL = Platform.OS === 'web' ? { dataSet: { tap: 'small' } } : { hitSlop: HIT_SLOP };
+
 /**
  * Surface tapable aux états communs : pressé (selon `feedback`), désactivé ; `small` étend la
  * zone de tap d'un contrôle de 36 à 44 (ENF-1). Un doigt qui glisse au-delà de `space-2` avant
@@ -76,7 +79,7 @@ export function Pressable({
   return (
     <RNPressable
       accessibilityRole="button"
-      hitSlop={small ? HIT_SLOP : undefined}
+      {...(small ? SMALL : null)}
       disabled={disabled}
       onPressIn={(event: GestureResponderEvent) => {
         gesture.current.start = pointOf(event) ?? gesture.current.start;

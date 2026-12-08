@@ -1,8 +1,7 @@
-import { Check, type Icon } from 'phosphor-react-native';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { opacity, size } from '../theme';
-import { CategoryIcon, Glyph } from './icons';
+import { CategoryIcon, Check, Glyph, type Icon } from './icons';
 import { Pressable } from './pressable';
 import { SwipeRow } from './swipe-row';
 import { Text } from './text';

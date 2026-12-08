@@ -1,6 +1,6 @@
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { SupabaseConnector, type RejectedWrite } from './connector';
+import { REFUSALS_BEFORE_ABANDON, SupabaseConnector, type RejectedWrite } from './connector';
 import { createData, type AccountServer, type Data } from './data';
 import { fromPowerSync } from './database';
 import { heldStore } from './held';
@@ -24,6 +24,8 @@ export interface SyncStatus {
   rejected: boolean;
   /** Nombre de refus depuis l'ouverture : chacun affiche « Pas enregistré » (EF-6.4). */
   rejections: number;
+  /** Une écriture a été refusée assez de fois pour ne plus passer : « Abandonner » (EF-6.4). */
+  stuck: boolean;
   /**
    * Pourquoi la base de l'appareil ne s'ouvre pas, ou pourquoi la synchro échoue : le message
    * technique, que l'écran montre quand il n'a rien d'autre à afficher (EF-6.4).
@@ -47,6 +49,8 @@ export interface AppDatabase {
   onPending(listener: (ids: ReadonlySet<string>) => void): () => void;
   /** « Réessayer » après un refus : renvoie les écritures refusées, telles quelles. */
   retryUpload(): void;
+  /** « Abandonner » : oublie les écritures que le serveur ne prendra pas (`stuck`). */
+  abandonRefused(): void;
 }
 
 /**
@@ -64,6 +68,7 @@ export function openAppDatabase(options: {
   const held = heldStore(fromPowerSync(db));
   let rejections = 0;
   let holding = false;
+  let stuck = false;
   let closed = false;
   /** Étapes en échec ou bloquées (ouverture, connexion, première synchro, effacement). */
   const failures = new Map<string, string>();
@@ -71,6 +76,7 @@ export function openAppDatabase(options: {
     options.onRejected?.(write);
     rejections += 1;
     holding = true;
+    stuck ||= write.refusals >= REFUSALS_BEFORE_ABANDON;
     publishStatus();
   });
   let online = db.currentStatus.connected;
@@ -80,6 +86,7 @@ export function openAppDatabase(options: {
     synced: db.currentStatus.hasSynced === true,
     rejected: holding,
     rejections,
+    stuck,
     failure: [...failures.values()][0] ?? describe(db.currentStatus.downloadError),
   });
   function publishStatus() {
@@ -90,8 +97,10 @@ export function openAppDatabase(options: {
   async function pendingIds(): Promise<Set<string>> {
     const [batch, kept] = await Promise.all([db.getCrudBatch(PENDING_SCAN), held.list()]);
     const nowHolding = kept.length > 0;
-    if (nowHolding !== holding) {
+    const nowStuck = kept.some((write) => write.refusals >= REFUSALS_BEFORE_ABANDON);
+    if (nowHolding !== holding || nowStuck !== stuck) {
       holding = nowHolding;
+      stuck = nowStuck;
       publishStatus();
     }
     return new Set([...(batch?.crud ?? []), ...kept].map((entry) => entry.id));
@@ -197,6 +206,9 @@ export function openAppDatabase(options: {
       return () => pendingListeners.delete(listener);
     },
     retryUpload: retry,
+    abandonRefused() {
+      void connector.abandon().then(publishPending, publishPending);
+    },
   };
 }
 

@@ -1,7 +1,6 @@
-import { CaretRight } from 'phosphor-react-native';
 import { View } from 'react-native';
 import { Stepper } from './add-control';
-import { Glyph } from './icons';
+import { CaretRight, Glyph } from './icons';
 import { Pressable } from './pressable';
 import { Sheet } from './sheet';
 import { Text } from './text';

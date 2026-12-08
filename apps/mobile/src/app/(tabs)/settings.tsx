@@ -1,12 +1,11 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
-import { CaretRight } from 'phosphor-react-native';
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { signOut } from '../../auth/actions';
 import { useSession } from '../../auth/session';
 import { ConfirmSheet } from '../../components/confirm-sheet';
-import { Glyph } from '../../components/icons';
+import { CaretRight, Glyph } from '../../components/icons';
 import { Divider, RowGroup } from '../../components/list-row';
 import { Pressable } from '../../components/pressable';
 import { OptionSheet } from '../../components/setting-field';
@@ -17,6 +16,7 @@ import { Text } from '../../components/text';
 import { useToast } from '../../components/toast';
 import { Toggle } from '../../components/toggle';
 import { useData, useSyncStatus } from '../../data/provider';
+import { captureError } from '../../monitoring';
 import { LegalLinks } from '../../screens/legal/page';
 import { useWatch } from '../../data/use-watch';
 import { useWrite } from '../../data/use-write';
@@ -121,7 +121,8 @@ export default function Settings() {
     try {
       await data.account.requestExport();
       toast.show({ message: 'Export en cours, tu recevras un e-mail' });
-    } catch {
+    } catch (error) {
+      captureError(error);
       toast.show({
         message: 'Export impossible',
         error: true,
@@ -137,7 +138,8 @@ export default function Settings() {
     try {
       await data.account.deleteAccount();
       await signOut();
-    } catch {
+    } catch (error) {
+      captureError(error);
       setDeleting(false);
       setConfirmDelete(false);
       toast.show({

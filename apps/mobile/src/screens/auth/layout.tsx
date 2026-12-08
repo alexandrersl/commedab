@@ -1,10 +1,9 @@
 import { router } from 'expo-router';
-import { CaretLeft, EnvelopeSimple } from 'phosphor-react-native';
 import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { PROVIDERS, signInWithProvider, type AuthFailure, type Provider } from '../../auth/actions';
 import { AppleLogo, CommedabMark, GoogleLogo } from '../../components/brand-logos';
-import { Glyph } from '../../components/icons';
+import { CaretLeft, EnvelopeSimple, Glyph } from '../../components/icons';
 import { Pressable } from '../../components/pressable';
 import { Screen } from '../../components/screen';
 import { Text } from '../../components/text';
@@ -38,7 +37,7 @@ export function AuthLayout({
             small
             onPress={onBack}
             accessibilityLabel="Retour"
-            className="min-h-control-sm justify-center self-start pb-4"
+            className="min-h-control-sm min-w-control-sm justify-center self-start pb-4"
           >
             <Glyph icon={CaretLeft} />
           </Pressable>

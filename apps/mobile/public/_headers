@@ -1,0 +1,10 @@
+# En-têtes de la PWA, lus par Cloudflare Workers (specs techniques 8.3). La politique de contenu
+# n'autorise que le site lui-même, plus Supabase, PowerSync et Sentry en connexion ; WebAssembly
+# pour SQLite ; les styles en ligne, que react-native-web et Reanimated écrivent.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.powersync.journeyapps.com wss://*.powersync.journeyapps.com https://*.sentry.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'

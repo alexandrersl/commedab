@@ -1,6 +1,5 @@
-import { Check, ChefHat } from 'phosphor-react-native';
 import { size } from '../theme';
-import { Glyph } from './icons';
+import { Check, ChefHat, Glyph } from './icons';
 import { Pressable } from './pressable';
 import { Text } from './text';
 

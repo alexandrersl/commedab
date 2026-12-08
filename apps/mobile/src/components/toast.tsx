@@ -11,19 +11,19 @@ import {
 import { View } from 'react-native';
 import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { space, useTheme } from '../theme';
+import { space, tokens, useTheme } from '../theme';
 import { Pressable } from './pressable';
 import { Text } from './text';
 
 export interface ToastMessage {
   message: string;
-  /** Erreur d'écriture : fond `alert-soft`, action « Réessayer » obligatoire. */
+  /** Erreur d'écriture : fond `alert-soft`, action obligatoire (« Réessayer », « Abandonner »). */
   error?: boolean;
   action?: { label: string; onPress: () => void } | undefined;
 }
 
-const SHORT_MS = 4000;
-const WITH_ACTION_MS = 8000;
+const SHORT_MS = Number.parseFloat(tokens.timeout.toast);
+const WITH_ACTION_MS = Number.parseFloat(tokens.timeout['toast-action']);
 
 /**
  * Message bref en bas d'écran (components.md, Toast ; EF-6.5), pour ce qui se passe hors de la

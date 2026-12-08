@@ -1,8 +1,7 @@
-import { MagnifyingGlass } from 'phosphor-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, TextInput, View, type TextInputInstance } from 'react-native';
 import { useTheme, size } from '../theme';
-import { Glyph } from './icons';
+import { Glyph, MagnifyingGlass } from './icons';
 import { Pressable } from './pressable';
 import { Text } from './text';
 

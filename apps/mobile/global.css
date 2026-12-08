@@ -26,3 +26,13 @@ textarea:focus {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/*
+ * Web : zone de tap d'un contrôle `control-sm` portée à `control` (ENF-1). react-native-web
+ * ignore `hitSlop` sur un Pressable ; ce débord invisible reçoit le tap à sa place.
+ */
+[data-tap='small']::after {
+  content: '';
+  position: absolute;
+  inset: calc((theme('minHeight.control-sm') - theme('minHeight.control')) / 2);
+}

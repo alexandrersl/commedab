@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ChefHat } from 'phosphor-react-native';
+import { ChefHat } from '../../components/icons';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { AddControl } from '../../components/add-control';
@@ -7,11 +7,11 @@ import { ConfirmSheet } from '../../components/confirm-sheet';
 import { RecipeCard, RecipeCardSkeleton } from '../../components/recipe-card';
 import { Screen } from '../../components/screen';
 import { ScreenHeader } from '../../components/screen-header';
-import { EmptyState } from '../../components/states';
+import { EmptyState, OfflineBanner } from '../../components/states';
 import { SwipeRow } from '../../components/swipe-row';
 import { useEngine } from '../../data/engine';
-import { useData } from '../../data/provider';
-import { ingredientsOf, missingCount, pillLabel } from '../../screens/recipes/model';
+import { useData, usePendingIds, useSyncStatus } from '../../data/provider';
+import { ingredientsOf, pillLabel } from '../../screens/recipes/model';
 import { NewRecipeButton } from '../../screens/recipes/new-button';
 import { useWrite } from '../../data/use-write';
 
@@ -25,6 +25,8 @@ export default function Recipes() {
   const engine = useEngine();
   const data = useData();
   const write = useWrite();
+  const pending = usePendingIds();
+  const { online } = useSyncStatus();
   const [deleting, setDeleting] = useState<{ id: string; name: string } | null>(null);
 
   let content;
@@ -62,7 +64,7 @@ export default function Recipes() {
       const onList = listRecipe === undefined ? '' : ' · sur la liste';
       const subtitle = complete
         ? `Tu as tout ce qu'il faut${onList}`
-        : `${count} ingrédient${count > 1 ? 's' : ''} · ${missingCount(missing.length)}${onList}`;
+        : `${count} ingrédient${count > 1 ? 's' : ''} · il te manque ${missing.length}${onList}`;
       return (
         <View key={recipe.id} className="overflow-hidden rounded-card">
           <SwipeRow
@@ -76,6 +78,7 @@ export default function Recipes() {
               name={recipe.name}
               subtitle={subtitle}
               complete={complete}
+              pending={pending.has(recipe.id) || pending.has(listRecipe?.id ?? '')}
               ingredients={ingredients.map((i) => ({
                 label: pillLabel(i, listRecipe?.times ?? 1),
                 missing: i.missing !== null,
@@ -105,6 +108,7 @@ export default function Recipes() {
   return (
     <Screen>
       <ScreenHeader title="Recettes" right={<NewRecipeButton onPress={NEW} />} />
+      {!online && <OfflineBanner text="Hors ligne · tes modifications seront envoyées plus tard" />}
       <View className="gap-3">{content}</View>
       <ConfirmSheet
         visible={deleting !== null}

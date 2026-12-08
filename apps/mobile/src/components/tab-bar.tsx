@@ -1,7 +1,6 @@
-import { Basket, ChefHat, ListChecks, Sliders, type Icon } from 'phosphor-react-native';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Glyph } from './icons';
+import { Basket, ChefHat, Glyph, ListChecks, Sliders, type Icon } from './icons';
 import { Pressable } from './pressable';
 import { Text } from './text';
 

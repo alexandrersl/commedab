@@ -1,10 +1,9 @@
 import * as Haptics from 'expo-haptics';
-import { Minus, Plus } from 'phosphor-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { opacity, size, tokens } from '../theme';
 import { Button } from './button';
-import { Glyph } from './icons';
+import { Glyph, Minus, Plus } from './icons';
 import { Pressable } from './pressable';
 import { Text } from './text';
 
@@ -228,6 +227,19 @@ export function AddControl({
       )}
     </View>
   );
+}
+
+/**
+ * Stepper d'une valeur que chaque pas enregistre (fois d'une recette, taille du pack) : il
+ * répond au tap sans attendre l'écriture, et des taps rapprochés comptent tous.
+ */
+export function SavedStepper({
+  value,
+  onChange,
+  ...props
+}: Omit<Parameters<typeof Stepper>[0], 'label'>) {
+  const [shown, change] = useOptimisticQuantity(value, onChange);
+  return <Stepper value={shown} onChange={change} {...props} />;
 }
 
 export { tick as stepHaptic };

@@ -14,6 +14,7 @@ import {
 } from '@commedab/core';
 import type { CategoryRecord, ProductRecord, PurchaseRecord, RecipeRecord } from '@commedab/data';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { captureOnce } from '../monitoring';
 import { useOpenedAt, useNow } from './opened-at';
 import { useData } from './provider';
 import { useWatched } from './use-watch';
@@ -58,6 +59,11 @@ const EMPTY_VIEW: ListView = { sessions: [], lines: [], recipes: [] };
 /**
  * Le moteur de `core` appliqué aux données de l'appareil, une fois pour tous les écrans
  * (specs techniques 6.2) : états des produits, vue de la liste, période et suggestions.
+ *
+ * `core` lève sur une donnée incohérente, ce que deux appareils hors ligne peuvent produire (un
+ * produit supprimé d'un côté, pris dans une recette de l'autre). Rien ne doit en faire tomber
+ * l'app : un produit illisible reste sans estimation, une recette ignore l'ingrédient dont le
+ * produit manque, une liste illisible devient l'`error` que les écrans savent montrer.
  */
 export function EngineProvider({ children }: { children: ReactNode }) {
   const data = useData();
@@ -92,26 +98,53 @@ export function EngineProvider({ children }: { children: ReactNode }) {
     }
     const states = new Map<string, ProductState>();
     for (const product of allProducts) {
-      states.set(
-        product.id,
-        productState(
-          product,
-          purchasesBy.get(product.id) ?? [],
-          linesBy.get(product.id) ?? [],
-          now,
-        ),
-      );
+      try {
+        states.set(
+          product.id,
+          productState(
+            product,
+            purchasesBy.get(product.id) ?? [],
+            linesBy.get(product.id) ?? [],
+            now,
+          ),
+        );
+      } catch (fault) {
+        captureOnce(fault);
+      }
     }
-    const view = loading
-      ? EMPTY_VIEW
-      : listView({ lines, listRecipes, recipes: allRecipes, purchases: allPurchases, openedAt });
-    const period = resolvePeriod(view.sessions);
+    let view = EMPTY_VIEW;
+    let period = resolvePeriod([]);
+    let suggestions: Suggestion[] = [];
+    let broken: unknown = null;
+    if (!loading) {
+      try {
+        view = listView({
+          lines,
+          listRecipes,
+          recipes: allRecipes,
+          purchases: allPurchases,
+          openedAt,
+        });
+        period = resolvePeriod(view.sessions);
+        suggestions = suggestForPeriod({
+          products: allProducts,
+          states,
+          periodDays: period.days,
+          list: view,
+        });
+      } catch (fault) {
+        captureOnce(fault);
+        broken = fault;
+        view = EMPTY_VIEW;
+        suggestions = [];
+      }
+    }
     const shownLines = view.lines.filter(({ state }) => state !== 'past');
     const productById = new Map(allProducts.map((p) => [p.id, p]));
     const recipeById = new Map(allRecipes.map((r) => [r.id, r]));
     return {
       loading,
-      error,
+      error: error ?? broken,
       retry: () => watched.forEach((w) => w.retry()),
       now,
       products: allProducts,
@@ -130,19 +163,25 @@ export function EngineProvider({ children }: { children: ReactNode }) {
       listRecipeOf: (id) =>
         view.recipes.find(({ listRecipe }) => listRecipe.recipeId === id)?.listRecipe,
       period,
-      suggestions: loading
-        ? []
-        : suggestForPeriod({ products: allProducts, states, periodDays: period.days, list: view }),
+      suggestions,
       missingOf: (recipeId, times) => {
         const recipe = recipeById.get(recipeId);
         if (recipe === undefined) return [];
         const onList = view.recipes.find(({ listRecipe }) => listRecipe.recipeId === recipeId);
-        return missingIngredients({
-          recipe,
-          times: times ?? onList?.listRecipe.times ?? 1,
-          products: productById,
-          states,
-        });
+        try {
+          return missingIngredients({
+            recipe: {
+              ...recipe,
+              ingredients: recipe.ingredients.filter((i) => productById.has(i.productId)),
+            },
+            times: times ?? onList?.listRecipe.times ?? 1,
+            products: productById,
+            states,
+          });
+        } catch (fault) {
+          captureOnce(fault);
+          return [];
+        }
       },
     };
     // `watched` change à chaque rendu ; ses valeurs suffisent.

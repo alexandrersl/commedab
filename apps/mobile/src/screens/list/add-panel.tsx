@@ -8,14 +8,13 @@ import {
   type Suggestion,
 } from '@commedab/core';
 import { router } from 'expo-router';
-import { Plus } from 'phosphor-react-native';
 import { Fragment, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable as RNPressable, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AddControl } from '../../components/add-control';
 import { CardList, type CardEntry } from '../../components/card-list';
-import { Glyph } from '../../components/icons';
+import { Glyph, Plus } from '../../components/icons';
 import { NO_PAN, useKeyboardInset } from '../../components/keyboard-inset';
 import { Divider, ListRow } from '../../components/list-row';
 import { Badge, Pill } from '../../components/pill';

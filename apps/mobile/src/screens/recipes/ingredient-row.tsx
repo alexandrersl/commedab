@@ -1,6 +1,5 @@
-import { CaretDown, X } from 'phosphor-react-native';
 import { TextInput, View } from 'react-native';
-import { Glyph } from '../../components/icons';
+import { CaretDown, Glyph, X } from '../../components/icons';
 import { Pressable } from '../../components/pressable';
 import { Text } from '../../components/text';
 import { displayUnit } from '../../copy/words';

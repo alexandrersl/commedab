@@ -61,6 +61,7 @@ jobs:
           EXPO_PUBLIC_POWERSYNC_URL: ${{ vars.POWERSYNC_URL }}
           EXPO_PUBLIC_SENTRY_DSN: ${{ vars.SENTRY_DSN }}
           EXPO_PUBLIC_APP_ENV: ${{ github.ref_type == 'tag' && 'prod' || 'dev' }}
+          APP_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
         # Une valeur vide passerait le build et donnerait une app qui ne se lance pas.
         run: |
           : "${EXPO_PUBLIC_SUPABASE_URL:?}" "${EXPO_PUBLIC_SUPABASE_ANON_KEY:?}" "${EXPO_PUBLIC_POWERSYNC_URL:?}"

@@ -51,4 +51,15 @@ export function captureError(error: unknown): void {
   Sentry.captureException(error);
 }
 
+const reported = new Set<string>();
+
+/** Une erreur qui se reproduirait à chaque rendu : elle ne part qu'une fois par message. */
+export function captureOnce(error: unknown): void {
+  const key = error instanceof Error ? `${error.name} ${error.message}` : String(error);
+  if (reported.has(key)) return;
+  reported.add(key);
+  console.error(error);
+  Sentry.captureException(error);
+}
+
 export const withMonitoring = Sentry.wrap;

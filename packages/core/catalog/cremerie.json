@@ -82,7 +82,7 @@
   {
     "id": "yaourts-nature",
     "name": "Yaourts nature",
-    "aliases": ["yaourt", "yogourt"],
+    "aliases": ["yaourt", "yogourt", "yahourt"],
     "category_key": "cremerie",
     "unit_label": "pot",
     "pack_size": 4,

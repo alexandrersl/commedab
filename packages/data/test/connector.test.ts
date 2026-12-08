@@ -1,6 +1,7 @@
 import { UpdateType, type CrudEntry, type CrudTransaction } from '@powersync/common';
 import { describe, expect, it } from 'vitest';
 import {
+  abandonRefused,
   isRejection,
   retryHeld,
   uploadNextTransaction,
@@ -62,6 +63,9 @@ function setup(transactions: CrudEntry[][], responses: WriteResult[] = []) {
     remove: async (seq) => {
       kept = kept.filter((k) => k.seq !== seq);
     },
+    refused: async (seq) => {
+      kept = kept.map((k) => (k.seq === seq ? { ...k, refusals: k.refusals + 1 } : k));
+    },
   };
   const rejected: RejectedWrite[] = [];
   const onRejected = (r: RejectedWrite) => rejected.push(r);
@@ -71,6 +75,7 @@ function setup(transactions: CrudEntry[][], responses: WriteResult[] = []) {
       while (await uploadNextTransaction(db, backend, held, onRejected));
     },
     retry: () => retryHeld(backend, held, onRejected),
+    abandon: () => abandonRefused(held),
     respond: (...next: WriteResult[]) => responses.push(...next),
     calls,
     rejected,
@@ -108,7 +113,7 @@ describe('connecteur d’envoi (specs techniques 5.4)', () => {
     );
     await t.drain();
     expect(t.rejected).toEqual([
-      { table: 'list_line', op: UpdateType.PATCH, status: 403, code: '42501' },
+      { table: 'list_line', op: UpdateType.PATCH, status: 403, code: '42501', refusals: 1 },
     ]);
     expect(t.held()).toEqual(['PATCH list_line l1']);
     expect(t.calls).toEqual([
@@ -207,6 +212,56 @@ describe('connecteur d’envoi (specs techniques 5.4)', () => {
     expect(t.held()).toEqual([]);
   });
 
+  it('compte les refus d’une écriture, pas ceux des écritures qu’elle retient', async () => {
+    const t = setup(
+      [
+        [entry(UpdateType.PUT, 'product', 'p1', {})],
+        [entry(UpdateType.PUT, 'list_line', 'l1', { product_id: 'p1' })],
+      ],
+      [REFUSED],
+    );
+    await t.drain();
+    t.respond(REFUSED);
+    await t.retry();
+    t.respond(REFUSED);
+    await t.retry();
+    expect(t.calls).toHaveLength(3);
+    expect(t.rejected.map((r) => `${r.table} ${r.refusals}`)).toEqual([
+      'product 1',
+      'product 2',
+      'product 3',
+    ]);
+  });
+
+  it('abandonne les écritures refusées trois fois et ce qu’elles retiennent, pas les autres refus', async () => {
+    const t = setup(
+      [
+        [entry(UpdateType.PUT, 'product', 'p1', {})],
+        [entry(UpdateType.PUT, 'list_line', 'l1', { product_id: 'p1' })],
+        [entry(UpdateType.PATCH, 'list_line', 'l1', { quantity: 2 })],
+      ],
+      [REFUSED],
+    );
+    await t.drain();
+    t.respond(REFUSED);
+    await t.retry();
+    await t.abandon();
+    expect(t.held()).toHaveLength(3);
+    t.respond(REFUSED);
+    await t.retry();
+    // Un refus plus récent, sur une autre ligne : il lui reste des essais.
+    const next = setup([[entry(UpdateType.PATCH, 'recipe', 'r1', { name: 'x' })]], [REFUSED]);
+    await next.drain();
+    await next.abandon();
+    expect(next.held()).toEqual(['PATCH recipe r1']);
+
+    await t.abandon();
+    expect(t.held()).toEqual([]);
+    t.calls.length = 0;
+    await t.retry();
+    expect(t.calls).toEqual([]);
+  });
+
   it('garde en file une transaction qui échoue sur le réseau, sans rien mettre de côté', async () => {
     const t = setup(
       [[entry(UpdateType.PUT, 'product', 'p1', {}), entry(UpdateType.PUT, 'product', 'p2', {})]],
@@ -248,11 +303,14 @@ describe('réserve des écritures refusées (held_write)', () => {
       id: 'l1',
       op: UpdateType.PATCH,
       opData: { quantity: 2 },
+      refusals: 0,
     };
-    const first = { seq: 3, table: 'stock_event', id: 'e1', op: UpdateType.DELETE };
+    const first = { seq: 3, table: 'stock_event', id: 'e1', op: UpdateType.DELETE, refusals: 1 };
     await held.add([later, first]);
     await held.add([later]);
     expect(await held.list()).toEqual([{ ...first, opData: undefined }, later]);
+    await held.refused(3);
+    expect((await held.list())[0]?.refusals).toBe(2);
     await held.remove(3);
     expect(await held.list()).toEqual([later]);
   });

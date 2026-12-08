@@ -26,18 +26,24 @@ export type SearchResult =
   /** « Créer la recette « … » », quand on cherche aussi des recettes et qu'aucune ne porte ce nom. */
   | { kind: 'createRecipe'; name: string };
 
-/** 0 : un mot du nom commence par la requête ; 1 : le nom la contient ; null : aucun rapport. */
-function rank(normalized: string, query: string): 0 | 1 | null {
-  if (normalized.startsWith(query) || normalized.includes(` ${query}`)) return 0;
-  return normalized.includes(query) ? 1 : null;
+type Rank = 0 | 1 | 2;
+
+/** 0 : le nom commence par la requête ; 1 : un autre de ses mots ; 2 : il la contient ; null : aucun rapport. */
+function rank(normalized: string, query: string): Rank | null {
+  if (normalized.startsWith(query)) return 0;
+  if (normalized.includes(` ${query}`)) return 1;
+  return normalized.includes(query) ? 2 : null;
 }
 
-function bestRank(names: readonly string[], query: string): 0 | 1 | null {
-  let best: 0 | 1 | null = null;
-  for (const name of names) {
-    const r = rank(name, query);
-    if (r === 0) return 0;
-    if (r !== null) best = r;
+/**
+ * Rang du nom, amélioré par celui d'un alias. Un alias ne compte que par un début de mot :
+ * « oeuf » ne désigne pas l'entrée qu'on appelle aussi « boeuf haché ».
+ */
+function bestRank(name: string, aliases: readonly string[], query: string): Rank | null {
+  let best = rank(name, query);
+  for (const alias of aliases) {
+    const r = rank(alias, query);
+    if (r !== null && r < 2 && (best === null || r < best)) best = r;
   }
   return best;
 }
@@ -50,7 +56,7 @@ function singular(normalized: string): string {
     .join(' ');
 }
 
-/** Parmi `items`, celui dont un nom est la requête ; à défaut, au pluriel près. */
+/** Parmi `items`, le premier dont un nom est la requête ; à défaut, au pluriel près. */
 function exactOf<T>(items: readonly T[], namesOf: (item: T) => readonly string[], q: string) {
   const sq = singular(q);
   return (
@@ -83,7 +89,9 @@ function namesOf(catalog: readonly CatalogEntry[]): Map<CatalogEntry, string[]> 
  * Résultats de la recherche du panneau Ajouter (specs techniques 7.5, EF-2.7) : le produit ou,
  * à défaut, l'entrée du catalogue que la requête nomme exactement, puis recettes, produits
  * (archivés compris), entrées du catalogue, « Créer » et « Créer la recette ». Dans chaque
- * groupe, les noms dont un mot commence par la requête passent devant ceux qui la contiennent.
+ * groupe, les noms qui commencent par la requête passent devant ceux dont un autre mot
+ * commence par elle, puis ceux qui la contiennent. Un produit tiré du catalogue se trouve aussi
+ * par les alias de son entrée.
  * Les ingrédients d'une recette se cherchent sans `recipes` (EF-4.2).
  */
 export function search({
@@ -106,9 +114,15 @@ export function search({
     .filter((r) => r.rank !== null)
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || byText(a.name, b.name));
 
-  const productNames = products.map((product) => ({ product, name: normalizeName(product.name) }));
+  const names = namesOf(catalog);
+  const aliasesById = new Map([...names].map(([entry, [, ...aliases]]) => [entry.id, aliases]));
+  const productNames = products.map((product) => ({
+    product,
+    name: normalizeName(product.name),
+    aliases: aliasesById.get(product.catalogEntryId ?? '') ?? [],
+  }));
   const foundProducts = productNames
-    .map((p) => ({ ...p, rank: rank(p.name, q) }))
+    .map((p) => ({ ...p, rank: bestRank(p.name, p.aliases, q) }))
     .filter((p) => p.rank !== null)
     .sort(
       (a, b) =>
@@ -119,15 +133,21 @@ export function search({
 
   const usedEntries = new Set(products.map((p) => p.catalogEntryId));
   const usedNames = new Set(productNames.map((p) => p.name));
-  const available = [...namesOf(catalog)].filter(
-    ([entry, names]) => !usedEntries.has(entry.id) && !usedNames.has(names[0] ?? ''),
+  const available = [...names].filter(
+    ([entry, entryNames]) => !usedEntries.has(entry.id) && !usedNames.has(entryNames[0] ?? ''),
   );
   const foundEntries = available
-    .map(([entry, names]) => ({ entry, name: names[0] ?? '', rank: bestRank(names, q) }))
+    .map(([entry, [name = '', ...aliases]]) => ({
+      entry,
+      name,
+      rank: bestRank(name, aliases, q),
+    }))
     .filter((e) => e.rank !== null)
     .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || byText(a.name, b.name));
 
-  const exactProduct = exactOf(productNames, (p) => [p.name], q)?.product;
+  const exactProduct = (
+    exactOf(productNames, (p) => [p.name], q) ?? exactOf(productNames, (p) => p.aliases, q)
+  )?.product;
   const exactEntry =
     exactProduct === undefined ? exactOf(available, ([, names]) => names, q)?.[0] : undefined;
 

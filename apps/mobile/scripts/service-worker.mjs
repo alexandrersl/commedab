@@ -21,7 +21,14 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const DIST = 'dist';
-const SKIP = [/\.map$/, /^metadata\.json$/, /(^|\/)mc-wa-sqlite/, /wa-sqlite-async/, /^sw\.js$/];
+const SKIP = [
+  /\.map$/,
+  /^metadata\.json$/,
+  /^_headers$/,
+  /(^|\/)mc-wa-sqlite/,
+  /wa-sqlite-async/,
+  /^sw\.js$/,
+];
 
 function filesIn(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>

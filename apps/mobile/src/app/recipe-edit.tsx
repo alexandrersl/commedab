@@ -1,12 +1,12 @@
-import type { IngredientRecord } from '@commedab/data';
+import type { IngredientRecord, RecipeRecord } from '@commedab/data';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Plus } from 'phosphor-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { Glyph } from '../components/icons';
+import { Glyph, Plus } from '../components/icons';
 import { Divider, RowGroup } from '../components/list-row';
 import { Screen } from '../components/screen';
 import { ScreenHeader } from '../components/screen-header';
+import { EmptyState, OfflineBanner, SkeletonRows } from '../components/states';
 import { Pressable } from '../components/pressable';
 import { Button } from '../components/button';
 import { OptionSheet } from '../components/setting-field';
@@ -15,11 +15,12 @@ import { TextInput } from '../components/text-input';
 import { useToast } from '../components/toast';
 import { displayUnit, format, INGREDIENT_UNITS } from '../copy/words';
 import { useEngine } from '../data/engine';
-import { useData } from '../data/provider';
+import { useData, useSyncStatus } from '../data/provider';
 import { IngredientRow } from '../screens/recipes/ingredient-row';
 import { IngredientPanel } from '../screens/recipes/ingredient-panel';
 import type { IngredientPick } from '../screens/recipes/ingredient-search';
 import { useWrite } from '../data/use-write';
+import { holdReload } from '../pwa/unsaved';
 
 interface Draft {
   productId: string;
@@ -45,37 +46,89 @@ function parseQuantity(text: string): number | null {
   return text.trim() === '' || !Number.isFinite(value) || value <= 0 ? null : value;
 }
 
+function back() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/recipes');
+}
+
 /**
  * Création et modification d'une recette (EF-4.2) : « Modifier » ouvre ce même écran
- * préchargé. Le nom et un ingrédient au moins sont obligatoires ; « Annuler » ne garde rien,
- * « Enregistrer » attend une modification. Les ingrédients s'ajoutent par le panneau qui monte
- * par-dessus l'écran. Ouvert depuis le panneau Ajouter (`name`, `toList`), l'écran reprend le
- * nom tapé, ouvre le panneau des ingrédients, et la recette enregistrée part sur la liste.
+ * préchargé. Le formulaire ne se monte qu'une fois la recette lue : ouvert avant (page
+ * rechargée sur cet écran), il partirait vide et l'enregistrer écraserait la recette.
  */
 export default function RecipeEdit() {
   const params = useLocalSearchParams<{ id?: string; name?: string; toList?: string }>();
   const { id } = params;
-  const toList = params.toList !== undefined;
+  const engine = useEngine();
+  const existing = id === undefined ? undefined : engine.recipeById.get(id);
+
+  if (id !== undefined && existing === undefined) {
+    return (
+      <Screen>
+        <ScreenHeader
+          form="modal"
+          title="Modifier la recette"
+          leftAction={{ label: 'Annuler', onPress: back }}
+        />
+        {engine.loading ? (
+          <SkeletonRows header={false} />
+        ) : (
+          <EmptyState
+            title="Cette recette n'existe plus"
+            body="Elle a peut-être été supprimée depuis un autre appareil."
+            action={{ label: 'Retour aux recettes', onPress: back }}
+          />
+        )}
+      </Screen>
+    );
+  }
+  return (
+    <RecipeForm
+      key={id ?? 'new'}
+      existing={existing}
+      initialName={params.name}
+      toList={params.toList !== undefined}
+    />
+  );
+}
+
+/**
+ * Le nom et un ingrédient au moins sont obligatoires ; « Annuler » ne garde rien,
+ * « Enregistrer » attend une modification. Les ingrédients s'ajoutent par le panneau qui monte
+ * par-dessus l'écran. Ouvert depuis le panneau Ajouter (`initialName`, `toList`), l'écran
+ * reprend le nom tapé, ouvre le panneau des ingrédients, et la recette enregistrée part sur la
+ * liste.
+ */
+function RecipeForm({
+  existing,
+  initialName,
+  toList,
+}: {
+  existing: RecipeRecord | undefined;
+  initialName: string | undefined;
+  toList: boolean;
+}) {
   const toast = useToast();
   const engine = useEngine();
   const data = useData();
   const write = useWrite();
-  const existing = id === undefined ? undefined : engine.recipeById.get(id);
-  const [name, setName] = useState(existing?.name ?? params.name ?? '');
+  const { online } = useSyncStatus();
+  const [name, setName] = useState(existing?.name ?? initialName ?? '');
   const [notes, setNotes] = useState(existing?.notes ?? '');
   const [ingredients, setIngredients] = useState<Draft[]>(
     () => existing?.ingredients.map(draftOf) ?? [],
   );
   const [nameError, setNameError] = useState<string | null>(null);
   const [ingredientsError, setIngredientsError] = useState(false);
-  const [adding, setAdding] = useState(params.name !== undefined);
+  const [adding, setAdding] = useState(initialName !== undefined);
   const [noting, setNoting] = useState(notes !== '');
   const [initial] = useState(() => JSON.stringify([name, notes, ingredients]));
   const changed = JSON.stringify([name, notes, ingredients]) !== initial;
+  // Une mise à jour de l'app ne recharge pas la page sous une recette en cours de saisie.
+  useEffect(() => (changed ? holdReload() : undefined), [changed]);
   const [unitFor, setUnitFor] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const added = useMemo(() => new Set(ingredients.map((i) => i.productId)), [ingredients]);
-  const back = () => (router.canGoBack() ? router.back() : router.replace('/recipes'));
 
   const update = (productId: string, change: Partial<Draft>) =>
     setIngredients((list) =>
@@ -167,6 +220,9 @@ export default function RecipeEdit() {
             { label: 'Enregistrer', onPress: () => void save(), disabled: saving || !changed },
           ]}
         />
+        {!online && (
+          <OfflineBanner text="Hors ligne · tes modifications seront envoyées plus tard" />
+        )}
         <TextInput
           label="Nom"
           value={name}

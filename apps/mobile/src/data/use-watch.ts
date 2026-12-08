@@ -1,5 +1,6 @@
 import type { Subscription } from '@commedab/data';
 import { useCallback, useEffect, useState } from 'react';
+import { captureError } from '../monitoring';
 
 export interface Watched<T> {
   /** `undefined` avant la première lecture. */
@@ -21,6 +22,7 @@ export function useWatched<T>(watch: (subscription: Subscription<T>) => () => vo
       },
       onError: (failure) => {
         console.error('Lecture impossible', failure);
+        captureError(failure);
         setError(failure);
       },
     });

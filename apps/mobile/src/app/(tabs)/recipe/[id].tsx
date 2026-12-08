@@ -1,18 +1,19 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { AddControl, Stepper } from '../../../components/add-control';
+import { AddControl, SavedStepper } from '../../../components/add-control';
 import { Button } from '../../../components/button';
 import { ConfirmSheet } from '../../../components/confirm-sheet';
 import { Divider, ListRow, RowGroup } from '../../../components/list-row';
 import { Screen } from '../../../components/screen';
 import { ScreenHeader } from '../../../components/screen-header';
-import { EmptyState, SkeletonRows } from '../../../components/states';
+import { EmptyState, OfflineBanner, SkeletonRows } from '../../../components/states';
 import { Text } from '../../../components/text';
 import { useToast } from '../../../components/toast';
 import { ingredientEstimate } from '../../../copy/estimate';
 import { useEngine } from '../../../data/engine';
-import { useData } from '../../../data/provider';
+import { useData, usePendingIds, useSyncStatus } from '../../../data/provider';
+import { opacity } from '../../../theme';
 import { ingredientsOf, missingCount, namesSentence } from '../../../screens/recipes/model';
 import { useWrite } from '../../../data/use-write';
 
@@ -23,6 +24,8 @@ export default function RecipeSheet() {
   const data = useData();
   const write = useWrite();
   const toast = useToast();
+  const pending = usePendingIds();
+  const { online } = useSyncStatus();
   const [confirming, setConfirming] = useState(false);
   const recipe = engine.recipeById.get(id);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/recipes'));
@@ -93,6 +96,7 @@ export default function RecipeSheet() {
         meta={status.text}
         metaTone={status.tone}
       />
+      {!online && <OfflineBanner text="Hors ligne · tes modifications seront envoyées plus tard" />}
 
       {ingredients.length > 0 && (
         <RowGroup>
@@ -149,9 +153,12 @@ export default function RecipeSheet() {
           </Text>
         </View>
       ) : (
-        <View className="min-h-row flex-row items-center justify-between pt-1">
+        <View
+          className="min-h-row flex-row items-center justify-between pt-1"
+          style={pending.has(listRecipe.id) ? { opacity: opacity.pending } : undefined}
+        >
           <Text variant="body-strong">Comptée sur ta liste</Text>
-          <Stepper value={listRecipe.times} onChange={(times) => void setTimes(times)} />
+          <SavedStepper value={listRecipe.times} onChange={(times) => void setTimes(times)} />
         </View>
       )}
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="%LANG_ISO_CODE%">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -9,13 +9,9 @@
     <title>%WEB_TITLE%</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/theme.css" />
-    <!-- Thème choisi dans les Réglages (src/theme/preference.web.ts), posé avant le premier rendu. -->
-    <script>
-      try {
-        var theme = localStorage.getItem('commedab.theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-      } catch (error) {}
-    </script>
+    <!-- Thème choisi dans les Réglages (src/theme/preference.web.ts), posé avant le premier rendu ;
+         dans un fichier, la politique de contenu (_headers) refusant les scripts en ligne. -->
+    <script src="/theme.js"></script>
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -1,4 +1,3 @@
-import { WifiSlash, type Icon } from 'phosphor-react-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
@@ -9,7 +8,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { opacity, size, useTheme } from '../theme';
 import { Button } from './button';
-import { Glyph } from './icons';
+import { Glyph, WifiSlash, type Icon } from './icons';
 import { Text } from './text';
 
 const WIDTHS = { full: 'w-full', half: 'w-1/2', third: 'w-1/3' } as const;

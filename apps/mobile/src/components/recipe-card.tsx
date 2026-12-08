@@ -3,6 +3,7 @@ import { Pill } from './pill';
 import { Pressable } from './pressable';
 import { Skeleton } from './states';
 import { Text } from './text';
+import { opacity } from '../theme';
 import type { ReactNode } from 'react';
 
 /**
@@ -14,6 +15,7 @@ export function RecipeCard({
   name,
   subtitle,
   complete = false,
+  pending = false,
   ingredients,
   control,
   onPress,
@@ -22,6 +24,8 @@ export function RecipeCard({
   subtitle: string;
   /** Rien ne manque : sous-titre en `action`, pas de pastilles. */
   complete?: boolean;
+  /** Une modification de la recette attend son envoi (EF-6.3). */
+  pending?: boolean;
   ingredients: readonly { label: string; missing: boolean }[];
   control: ReactNode;
   onPress: () => void;
@@ -31,30 +35,33 @@ export function RecipeCard({
       feedback="highlight"
       onPress={onPress}
       accessibilityLabel={name}
-      className="gap-3 rounded-card border-thin border-line bg-surface p-4"
+      className="rounded-card border-thin border-line bg-surface p-4"
     >
-      <View className="flex-row items-start gap-3">
-        <View className="flex-1 gap-1">
-          <Text variant="title-card">{name}</Text>
-          <Text variant="body-sm" tone={complete ? 'action' : 'muted'}>
-            {subtitle}
-          </Text>
+      {/* L'attente atténue le contenu, pas le fond, qui cache l'action « Supprimer » dessous. */}
+      <View className="gap-3" style={pending ? { opacity: opacity.pending } : undefined}>
+        <View className="flex-row items-start gap-3">
+          <View className="flex-1 gap-1">
+            <Text variant="title-card">{name}</Text>
+            <Text variant="body-sm" tone={complete ? 'action' : 'muted'}>
+              {subtitle}
+            </Text>
+          </View>
+          <View onStartShouldSetResponder={() => true}>{control}</View>
         </View>
-        <View onStartShouldSetResponder={() => true}>{control}</View>
+        {!complete && ingredients.length > 0 && (
+          <View className="flex-row flex-wrap gap-2">
+            {[...ingredients]
+              .sort((a, b) => Number(b.missing) - Number(a.missing))
+              .map((ingredient) => (
+                <Pill
+                  key={ingredient.label}
+                  label={ingredient.label}
+                  kind={ingredient.missing ? 'missing' : 'owned'}
+                />
+              ))}
+          </View>
+        )}
       </View>
-      {!complete && ingredients.length > 0 && (
-        <View className="flex-row flex-wrap gap-2">
-          {[...ingredients]
-            .sort((a, b) => Number(b.missing) - Number(a.missing))
-            .map((ingredient) => (
-              <Pill
-                key={ingredient.label}
-                label={ingredient.label}
-                kind={ingredient.missing ? 'missing' : 'owned'}
-              />
-            ))}
-        </View>
-      )}
     </Pressable>
   );
 }

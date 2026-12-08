@@ -10,14 +10,23 @@ const supabase = {
   message: "Supabase n'est appelé que depuis src/auth (specs techniques 5.1).",
 };
 
+const phosphor = {
+  group: ['phosphor-react-native', 'phosphor-react-native/*'],
+  message: 'Les icônes viennent de src/components/icons, le jeu fermé (specs techniques 11.2).',
+};
+
 module.exports = defineConfig([
   expoConfig,
   { ignores: ['dist/*', '.expo/*', 'public/powersync/*'] },
   {
-    rules: { 'no-restricted-imports': ['error', { patterns: [powersync, supabase] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [powersync, supabase, phosphor] }] },
   },
   {
     files: ['src/auth/**'],
-    rules: { 'no-restricted-imports': ['error', { patterns: [powersync] }] },
+    rules: { 'no-restricted-imports': ['error', { patterns: [powersync, phosphor] }] },
+  },
+  {
+    files: ['src/components/icons.tsx'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [powersync, supabase] }] },
   },
 ]);

@@ -1,9 +1,8 @@
 import { productsByPurchases, search, type CatalogEntry, type SearchResult } from '@commedab/core';
-import { Plus } from 'phosphor-react-native';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import { Button } from '../../components/button';
-import { Glyph } from '../../components/icons';
+import { Glyph, Plus } from '../../components/icons';
 import { Divider, ListRow, RowGroup } from '../../components/list-row';
 import { Pressable } from '../../components/pressable';
 import { Text } from '../../components/text';

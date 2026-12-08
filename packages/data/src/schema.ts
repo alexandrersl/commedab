@@ -120,6 +120,7 @@ const held_write = new Table(
     entity_id: column.text,
     op: column.text,
     data: column.text,
+    refusals: column.integer,
   },
   { localOnly: true, indexes: { seq: ['seq'] } },
 );

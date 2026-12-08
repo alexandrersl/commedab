@@ -1,9 +1,8 @@
-import { CaretDown } from 'phosphor-react-native';
 import { useState } from 'react';
 import { ActivityIndicator, TextInput, View } from 'react-native';
 import { useTheme, opacity, size } from '../theme';
-import { Stepper } from './add-control';
-import { Glyph } from './icons';
+import { SavedStepper } from './add-control';
+import { CaretDown, Glyph } from './icons';
 import { Pressable } from './pressable';
 import { Sheet } from './sheet';
 import { Text } from './text';
@@ -102,7 +101,7 @@ export function SettingField({
       break;
     case 'stepper':
       control = (
-        <Stepper
+        <SavedStepper
           field
           value={field.value}
           onChange={field.onChange}

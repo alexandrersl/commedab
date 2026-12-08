@@ -1,7 +1,6 @@
 import { DEFAULT_CATEGORIES } from '@commedab/core';
 import type { CategoryRecord } from '@commedab/data';
 import { router } from 'expo-router';
-import { DotsSixVertical } from 'phosphor-react-native';
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -15,14 +14,14 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 import { stepHaptic } from '../components/add-control';
 import { Button } from '../components/button';
-import { CategoryIcon, Glyph } from '../components/icons';
+import { CategoryIcon, DotsSixVertical, Glyph } from '../components/icons';
 import { RowGroup } from '../components/list-row';
 import { Screen } from '../components/screen';
 import { ScreenHeader } from '../components/screen-header';
-import { SkeletonRows } from '../components/states';
+import { OfflineBanner, SkeletonRows } from '../components/states';
 import { Text } from '../components/text';
 import { useEngine } from '../data/engine';
-import { useData } from '../data/provider';
+import { useData, useSyncStatus } from '../data/provider';
 import { useWrite } from '../data/use-write';
 import { size, useTheme } from '../theme';
 
@@ -206,6 +205,7 @@ export default function Categories() {
   const engine = useEngine();
   const data = useData();
   const write = useWrite();
+  const { online } = useSyncStatus();
   const [draft, setDraft] = useState<string[] | null>(null);
 
   const saved = engine.categories.map((category) => category.id);
@@ -236,6 +236,7 @@ export default function Categories() {
         leftAction={{ label: 'Annuler', onPress: () => router.back() }}
         actions={[{ label: 'Enregistrer', onPress: save, disabled: order.join() === saved.join() }]}
       />
+      {!online && <OfflineBanner text="Hors ligne · tes modifications seront envoyées plus tard" />}
       <Text variant="body-sm" tone="muted">
         Glisse les rayons dans l&apos;ordre de ton magasin. « À classer » reste en tête, les
         surgelés en dernier.

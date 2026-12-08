@@ -41,5 +41,6 @@ module.exports = {
   opacity: named('opacity', 'opacity-'),
   scale: named('scale', 'scale-'),
   duration: named('duration', 'duration-'),
+  timeout: named('timeout', 'timeout-'),
   easing: named('easing', ''),
 };

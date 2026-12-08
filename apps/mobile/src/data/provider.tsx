@@ -10,9 +10,10 @@ function openForSession(): AppDatabase {
   return openAppDatabase({
     supabase,
     powersyncUrl: config.powersyncUrl,
-    onRejected: (rejected) => {
+    onRejected: ({ refusals, ...rejected }) => {
       console.warn('Écriture refusée par le serveur', rejected);
-      reportIncident('Écriture refusée par le serveur', { ...rejected });
+      // Les nouveaux essais de la même écriture ne sont pas d'autres incidents.
+      if (refusals === 1) reportIncident('Écriture refusée par le serveur', rejected);
     },
   });
 }
@@ -84,6 +85,7 @@ const INITIAL: SyncStatus = {
   synced: false,
   rejected: false,
   rejections: 0,
+  stuck: false,
   failure: null,
 };
 
@@ -138,4 +140,8 @@ export function usePendingIds(): ReadonlySet<string> {
 
 export function useRetryUpload(): () => void {
   return useAppDatabase().retryUpload;
+}
+
+export function useAbandonRefused(): () => void {
+  return useAppDatabase().abandonRefused;
 }

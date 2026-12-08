@@ -1,7 +1,7 @@
 // « Exporter mes données » (EF-5.5, specs techniques 5.6) : lit sous RLS, avec le JWT de la
 // session, les données du household et les envoie en JSON à l'adresse du compte, par Resend.
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { html, subject, text } from './email.ts';
 
 const TABLES: readonly [table: string, key: string, order: string][] = [
@@ -19,6 +19,33 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
+
+/** Lignes lues par requête : l'API plafonne chaque réponse (`max_rows`, config.toml). */
+const PAGE = 1000;
+
+/**
+ * Toutes les lignes d'une table, par tranches : une seule lecture s'arrêterait au plafond de
+ * l'API sans le dire. L'identifiant départage l'ordre, pour qu'aucune ligne ne change de
+ * tranche. Nul si une lecture échoue.
+ */
+async function readAll(
+  client: SupabaseClient,
+  table: string,
+  order: string,
+): Promise<Record<string, unknown>[] | null> {
+  const rows: Record<string, unknown>[] = [];
+  for (;;) {
+    const { data, error } = await client
+      .from(table)
+      .select('*')
+      .order(order)
+      .order('id')
+      .range(rows.length, rows.length + PAGE - 1);
+    if (error !== null) return null;
+    if (data.length === 0) return rows;
+    rows.push(...data);
+  }
+}
 
 function reply(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -53,9 +80,9 @@ Deno.serve(async (request) => {
 
   const exported: Record<string, unknown> = { exported_at: new Date().toISOString() };
   for (const [table, key, order] of TABLES) {
-    const { data, error } = await client.from(table).select('*').order(order);
-    if (error !== null) return reply(500, { error: `Lecture de ${table} impossible` });
-    exported[key] = withoutHousehold(data);
+    const rows = await readAll(client, table, order);
+    if (rows === null) return reply(500, { error: `Lecture de ${table} impossible` });
+    exported[key] = withoutHousehold(rows);
   }
 
   const day = new Date().toISOString().slice(0, 10);

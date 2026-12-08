@@ -1,12 +1,11 @@
 import { Stack } from 'expo-router';
-import { Basket } from 'phosphor-react-native';
 import { useState, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { AddControl, Stepper } from '../components/add-control';
 import { Button } from '../components/button';
 import { ConfirmSheet } from '../components/confirm-sheet';
 import { Estimate } from '../components/estimate';
-import { CategoryIcon } from '../components/icons';
+import { Basket, CategoryIcon } from '../components/icons';
 import { LineSheet } from '../components/line-sheet';
 import { Divider, ListRow, RowGroup, SectionHeader } from '../components/list-row';
 import { Badge, Pill } from '../components/pill';

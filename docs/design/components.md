@@ -200,7 +200,7 @@ Un message bref en bas d'écran, au-dessus de la barre d'onglets, pour une actio
 
 Quand : une recette ajoutée depuis sa fiche (« 2 produits ajoutés à la liste »), un export lancé, une erreur d'écriture (« Pas enregistré, réessayer »), le retour en ligne après une synchronisation.
 
-Formes : neutre (fond `ink`, texte `ground`, action optionnelle en `action-soft`), erreur (`is-error`, fond `alert-soft`, texte et bordure `alert`, action « Réessayer » obligatoire). Entrée en `duration-base` par le bas, disparition après 4 s, ou 8 s avec action ; un seul toast à la fois, le nouveau remplace l'ancien. Pas d'icône, pas de titre.
+Formes : neutre (fond `ink`, texte `ground`, action optionnelle en `action-soft`), erreur (`is-error`, fond `alert-soft`, texte et bordure `alert`, action obligatoire : « Réessayer », ou « Abandonner » après trois refus du serveur, EF-6.4). Entrée en `duration-base` par le bas, disparition après 4 s, ou 8 s avec action (`timeout-toast`, `timeout-toast-action`) ; un seul toast à la fois, le nouveau remplace l'ancien. Pas d'icône, pas de titre.
 
 ## Toggle
 

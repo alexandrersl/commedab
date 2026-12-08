@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { ListChecks } from 'phosphor-react-native';
+import { ListChecks } from '../../components/icons';
 import { useMemo, useRef, useState } from 'react';
 import { Platform, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
