@@ -94,7 +94,7 @@ Gestes et états :
 - **En attente** (`is-pending`) : ligne qui vient d'être créée ou synchronisée, opacité 0,55, interactions permises.
 - **Chargement** : squelette de 3 lignes (voir States).
 
-Les lignes cochées glissent en fin de groupe en `duration-slow` ; elles disparaissent à la prochaine ouverture de l'app. Les en-têtes de rayon sont en `section` (majuscules 11px) précédés de l'icône du rayon (Phosphor 14px, jeu fermé : voir Icons). « À classer » vient toujours en premier.
+Une ligne cochée reste à sa place, pour enchaîner les coches ; à la prochaine ouverture de l'app, elle passe en fin de groupe, ou disparaît si sa session de courses est terminée. Les en-têtes de rayon sont en `section` (majuscules 11px) précédés de l'icône du rayon (Phosphor 14px, jeu fermé : voir Icons). « À classer » vient toujours en premier.
 
 ## Pill
 

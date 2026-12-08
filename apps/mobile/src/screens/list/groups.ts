@@ -26,8 +26,9 @@ function subtitleOf(line: ListLine, recipe: RecipeRecord | undefined): string | 
 }
 
 /**
- * Lignes affichées groupées par rayon dans l'ordre de parcours, « À classer » en tête ; dans
- * chaque groupe, les lignes cochées en fin de groupe (EF-1.2).
+ * Lignes affichées groupées par rayon dans l'ordre de parcours, « À classer » en tête. Une ligne
+ * cochée depuis l'ouverture de l'application reste à sa place, pour enchaîner les coches ; les
+ * lignes cochées avant passent en fin de groupe (EF-1.2).
  */
 export function groupLines(engine: Engine): LineGroup[] {
   const byCategory = new Map<string | null, ShownLine[]>();
@@ -47,11 +48,16 @@ export function groupLines(engine: Engine): LineGroup[] {
   return order.flatMap((category) => {
     const lines = byCategory.get(category?.id ?? null);
     if (lines === undefined) return [];
-    const sorted = [...lines].sort(
-      (a, b) =>
-        Number(a.checked) - Number(b.checked) ||
-        (a.checked ? (a.line.checkedAt ?? '').localeCompare(b.line.checkedAt ?? '') : 0),
-    );
+    const settledAt = (l: ShownLine) =>
+      l.checked && l.line.checkedAt !== null && l.line.checkedAt < engine.openedAt
+        ? l.line.checkedAt
+        : null;
+    const sorted = [...lines].sort((a, b) => {
+      const at = settledAt(a);
+      const bt = settledAt(b);
+      if (at === null || bt === null) return Number(at !== null) - Number(bt !== null);
+      return at.localeCompare(bt);
+    });
     return [{ category, lines: sorted }];
   });
 }

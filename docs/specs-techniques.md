@@ -434,7 +434,7 @@ Pour une période de `P` jours (4.7) à la date `t`, un produit est suggéré s'
 | État | Ligne | Affichée | Bloque la suggestion |
 | --- | --- | --- | --- |
 | `pending` | ni cochée, ni retirée : elle reste sur la liste d'une session à l'autre | oui | oui |
-| `checked` | cochée, sa session n'étant pas fermée à l'ouverture de l'application | oui, barrée en fin de groupe | oui |
+| `checked` | cochée, sa session n'étant pas fermée à l'ouverture de l'application | oui, barrée ; à sa place si elle a été cochée depuis l'ouverture de l'application, sinon en fin de groupe (EF-1.2) | oui |
 | `past` | cochée lors d'une session fermée avant l'ouverture de l'application, ou retirée | non | non |
 
 La session d'une ligne cochée est celle qui contient son `checked_at` ; une coche qui n'appartient à aucune session (son achat a été redaté) compte comme fermée. Une ligne cochée quitte donc la liste à la première ouverture qui suit la fermeture de sa session (EF-1.8) : pas à la fermeture elle-même, pour ne pas changer la liste sous les yeux de l'utilisateur, ni à chaque ouverture, parce qu'iOS recharge une PWA restée en arrière-plan et viderait les lignes cochées en plein magasin (T35, T46). Chaque appareil a ses propres ouvertures : deux appareils du même compte peuvent garder des lignes cochées plus ou moins longtemps, sans effet sur les données.

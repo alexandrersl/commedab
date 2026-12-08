@@ -25,6 +25,8 @@ export interface Engine {
   error: unknown;
   retry: () => void;
   now: LocalDateTime;
+  /** Dernière ouverture de l'application (démarrage ou retour au premier plan). */
+  openedAt: LocalDateTime;
   products: ProductRecord[];
   productById: ReadonlyMap<string, ProductRecord>;
   purchasesOf: (productId: string) => PurchaseRecord[];
@@ -147,6 +149,7 @@ export function EngineProvider({ children }: { children: ReactNode }) {
       error: error ?? broken,
       retry: () => watched.forEach((w) => w.retry()),
       now,
+      openedAt,
       products: allProducts,
       productById,
       purchasesOf: (id) => purchasesBy.get(id) ?? [],
