@@ -17,3 +17,9 @@ auditConfig:
 minimumReleaseAgeExclude:
   - miniflare@5.20261023.0-beta
   - wrangler@4.153.0
+overrides:
+  # Failles des outils de développement d'Expo et React Native (CLI, débogueur), absents du
+  # bundle de l'app ; les versions corrigées sont compatibles.
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  'ws@>=7.0.0 <7.5.14': ^7.5.14
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
