@@ -9,7 +9,13 @@ import {
 } from '@commedab/core';
 import { router } from 'expo-router';
 import { Fragment, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable as RNPressable, View } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable as RNPressable,
+  View,
+} from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AddControl } from '../../components/add-control';
@@ -124,6 +130,8 @@ export function AddPanel({ onClose }: { onClose: () => void }) {
       return next;
     });
   const decline = async (productId: string, name: string) => {
+    // Le clavier masquerait le message qui permet d'annuler.
+    Keyboard.dismiss();
     toggleDeclined(productId, true);
     let previous: string | null = null;
     const ok = await write(async () => {
