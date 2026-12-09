@@ -40,12 +40,17 @@ export interface ProductChanges {
   declaredDaysPerUnit?: number | null;
 }
 
+/** Ingrédient d'une recette : un produit existant, ou un produit créé à l'enregistrement. */
+export type IngredientInput = { quantity: number | null; unit: string | null } & (
+  { productId: string } | { create: { name: string; entry: CatalogEntry | null } }
+);
+
 export interface RecipeInput {
   /** Absent : nouvelle recette. */
   id?: string;
   name: string;
   notes: string | null;
-  ingredients: readonly { productId: string; quantity: number | null; unit: string | null }[];
+  ingredients: readonly IngredientInput[];
 }
 
 /** Achat supprimé, gardé par l'écran le temps du message éphémère qui l'annule (ENF-8). */
@@ -125,6 +130,48 @@ const OFFLINE_SERVER: AccountServer = {
   requestExport: () => Promise.reject(new Error('Aucun serveur')),
   deleteAccount: () => Promise.reject(new Error('Aucun serveur')),
 };
+
+/** Insère le produit, repris de `entry` s'il y en a une (EF-2.8, EF-3.7) ; rend son identifiant. */
+async function insertProduct(
+  tx: SqlContext,
+  name: string,
+  entry: CatalogEntry | null,
+  at: string,
+): Promise<string> {
+  const draft = productDraft(name, entry);
+  const category =
+    draft.categoryKey === null
+      ? null
+      : await tx.getOptional<{ id: string }>('SELECT id FROM category WHERE key = ?', [
+          draft.categoryKey,
+        ]);
+  const id = newId();
+  await tx.execute(
+    `INSERT INTO product
+       (id, household_id, name, name_normalized, category_id, unit_label, pack_size,
+        contents_qty, contents_unit, catalog_entry_id, catalog_version, catalog_qty,
+        catalog_per_days, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      id,
+      await householdId(tx),
+      draft.name,
+      draft.nameNormalized,
+      category?.id ?? null,
+      draft.unitLabel,
+      draft.packSize,
+      draft.contentsQty,
+      draft.contentsUnit,
+      draft.catalogEntryId,
+      draft.catalogVersion,
+      draft.catalogQty,
+      draft.catalogPerDays,
+      at,
+      at,
+    ],
+  );
+  return id;
+}
 
 async function checkNotArchived(tx: SqlContext, productId: string): Promise<void> {
   const row = await tx.getOptional<{ archived_at: string | null }>(
@@ -466,39 +513,8 @@ export function createData(
       addToList: boolean;
     }): Promise<string> {
       return db.writeTransaction(async (tx) => {
-        const draft = productDraft(input.name, input.entry);
         const at = stored(now());
-        const category =
-          draft.categoryKey === null
-            ? null
-            : await tx.getOptional<{ id: string }>('SELECT id FROM category WHERE key = ?', [
-                draft.categoryKey,
-              ]);
-        const id = newId();
-        await tx.execute(
-          `INSERT INTO product
-             (id, household_id, name, name_normalized, category_id, unit_label, pack_size,
-              contents_qty, contents_unit, catalog_entry_id, catalog_version, catalog_qty,
-              catalog_per_days, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [
-            id,
-            await householdId(tx),
-            draft.name,
-            draft.nameNormalized,
-            category?.id ?? null,
-            draft.unitLabel,
-            draft.packSize,
-            draft.contentsQty,
-            draft.contentsUnit,
-            draft.catalogEntryId,
-            draft.catalogVersion,
-            draft.catalogQty,
-            draft.catalogPerDays,
-            at,
-            at,
-          ],
-        );
+        const id = await insertProduct(tx, input.name, input.entry, at);
         if (input.addToList) await addToList(tx, id, 1, 'manual', at);
         return id;
       });
@@ -697,14 +713,24 @@ export function createData(
     /** Crée ou modifie une recette et ses ingrédients (EF-4.2) ; rend son identifiant. */
     saveRecipe(input: RecipeInput): Promise<string> {
       const name = cleanName(input.name);
-      const seen = new Set<string>();
-      for (const { productId } of input.ingredients) {
-        if (seen.has(productId)) throw new Error(`Ingrédient en double : ${productId}`);
-        seen.add(productId);
-      }
       return db.writeTransaction(async (tx) => {
         const at = stored(now());
         const household = await householdId(tx);
+        // Les produits nouveaux ne naissent qu'ici : « Annuler » n'en laisse aucun derrière lui.
+        const ingredients: { productId: string; quantity: number | null; unit: string | null }[] =
+          [];
+        for (const ingredient of input.ingredients) {
+          const productId =
+            'productId' in ingredient
+              ? ingredient.productId
+              : await insertProduct(tx, ingredient.create.name, ingredient.create.entry, at);
+          ingredients.push({ productId, quantity: ingredient.quantity, unit: ingredient.unit });
+        }
+        const seen = new Set<string>();
+        for (const { productId } of ingredients) {
+          if (seen.has(productId)) throw new Error(`Ingrédient en double : ${productId}`);
+          seen.add(productId);
+        }
         const id = input.id ?? newId();
         if (input.id === undefined) {
           await tx.execute(
@@ -732,7 +758,7 @@ export function createData(
             );
           }
         }
-        for (const ingredient of input.ingredients) {
+        for (const ingredient of ingredients) {
           const row = current.find((r) => r.product_id === ingredient.productId);
           if (row === undefined) {
             await tx.execute(

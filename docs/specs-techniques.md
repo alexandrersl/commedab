@@ -422,6 +422,8 @@ Pour une période de `P` jours (4.7) à la date `t`, un produit est suggéré s'
 
 ### 4.6 Recettes
 
+**Saisie des ingrédients.** `parseIngredientText` lit le champ des ingrédients (EF-4.2) ligne par ligne, les virgules suivies d'une espace séparant aussi les ingrédients : quantité en tête (entier, décimale à virgule, fraction, « ½ ») suivie ou non d'une mesure (g, kg, ml, cl, l, pièce, collée ou non : « 200g »), ou mesure en fin (« lardons 200 g ») ; articles et liaisons (« de », « d' », « du ») retirés ; une mesure de cuisine (cuillère, pincée, gousse, tranche…) oublie la quantité. `resolveIngredient` donne le produit d'une ligne : le résultat exact de la recherche (7.5), à défaut, marqué approché, celui du nom sans sa mesure de cuisine ou de son début mot à mot, sans s'arrêter sur une liaison (« pommes de terre nouvelles » → Pommes de terre) ; à défaut, un produit à créer. `ingredientText` écrit un ingrédient enregistré de sorte que sa relecture rende le même produit, la même quantité et la même unité.
+
 **Quantité requise.** Pour une recette comptée `N` fois, un ingrédient de quantité `q` et d'unité `u` requiert, en unités du produit :
 
 - `N × q` si `u` est nul ou égal à l'unité du produit (`unit_label`, comparés après normalisation) ;

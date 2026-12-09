@@ -55,3 +55,12 @@ export {
   type SearchableRecipe,
   type SearchResult,
 } from './search';
+export {
+  ingredientText,
+  parseIngredientLine,
+  parseIngredientText,
+  resolveIngredient,
+  type IngredientMatch,
+  type ParsedIngredient,
+  type ResolvedIngredient,
+} from './ingredient-text';

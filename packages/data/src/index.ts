@@ -10,6 +10,7 @@ export {
   type Data,
   type DeletedProduct,
   type DeletedPurchase,
+  type IngredientInput,
   type ProductChanges,
   type RecipeInput,
 } from './data';

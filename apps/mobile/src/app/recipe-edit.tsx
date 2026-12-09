@@ -1,50 +1,31 @@
-import type { IngredientRecord, RecipeRecord } from '@commedab/data';
+import {
+  ingredientText,
+  normalizeName,
+  parseIngredientText,
+  resolveIngredient,
+  type IngredientMatch,
+  type ResolvedIngredient,
+  type SearchableProduct,
+} from '@commedab/core';
+import type { IngredientInput, RecipeRecord } from '@commedab/data';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
-import { Glyph, Plus } from '../components/icons';
-import { Divider, RowGroup } from '../components/list-row';
+import { Button } from '../components/button';
+import { Divider, ListRow, RowGroup } from '../components/list-row';
 import { Screen } from '../components/screen';
 import { ScreenHeader } from '../components/screen-header';
 import { EmptyState, OfflineBanner, SkeletonRows } from '../components/states';
-import { Pressable } from '../components/pressable';
-import { Button } from '../components/button';
-import { OptionSheet } from '../components/setting-field';
 import { Text } from '../components/text';
 import { TextInput } from '../components/text-input';
 import { useToast } from '../components/toast';
-import { displayUnit, format, INGREDIENT_UNITS } from '../copy/words';
-import { useEngine } from '../data/engine';
+import { capitalize, ingredientQuantity } from '../copy/words';
+import { useEngine, type Engine } from '../data/engine';
 import { useData, useSyncStatus } from '../data/provider';
-import { IngredientRow } from '../screens/recipes/ingredient-row';
 import { IngredientPanel } from '../screens/recipes/ingredient-panel';
 import type { IngredientPick } from '../screens/recipes/ingredient-search';
 import { useWrite } from '../data/use-write';
 import { holdReload } from '../pwa/unsaved';
-
-interface Draft {
-  productId: string;
-  quantity: string;
-  /** Nulle : l'unité du produit. */
-  unit: string | null;
-}
-
-/** Valeur d'option qui désigne l'unité du produit (`unit` nulle). */
-const PRODUCT_UNIT = '';
-
-function draftOf(ingredient: IngredientRecord): Draft {
-  return {
-    productId: ingredient.productId,
-    quantity: ingredient.quantity === null ? '' : format(ingredient.quantity),
-    unit: ingredient.unit,
-  };
-}
-
-/** Quantité saisie (« 0,5 », « 200 ») ; nulle si vide ou illisible : elle est facultative. */
-function parseQuantity(text: string): number | null {
-  const value = Number(text.trim().replace(',', '.'));
-  return text.trim() === '' || !Number.isFinite(value) || value <= 0 ? null : value;
-}
 
 function back() {
   if (router.canGoBack()) router.back();
@@ -92,12 +73,39 @@ export default function RecipeEdit() {
   );
 }
 
+/** Ligne du champ des ingrédients, avec le produit retenu (EF-4.2). */
+interface Line extends ResolvedIngredient {
+  /** Clé de correction : le nom normalisé, stable quand on insère une ligne au-dessus. */
+  key: string;
+  /** Une ligne plus haut désigne déjà ce produit : elle seule compte. */
+  repeated: boolean;
+}
+
+function matchKey(match: IngredientMatch): string {
+  if (match.kind === 'product') return `product:${match.productId}`;
+  if (match.kind === 'catalog') return `catalog:${match.entry.id}`;
+  return `new:${normalizeName(match.name)}`;
+}
+
+function textOf(recipe: RecipeRecord, engine: Engine): string {
+  return recipe.ingredients
+    .map((ingredient) => {
+      const product = engine.productById.get(ingredient.productId);
+      return product === undefined
+        ? null
+        : ingredientText(product.name, ingredient.quantity, ingredient.unit);
+    })
+    .filter((line): line is string => line !== null)
+    .join('\n');
+}
+
 /**
  * Le nom et un ingrédient au moins sont obligatoires ; « Annuler » ne garde rien,
- * « Enregistrer » attend une modification. Les ingrédients s'ajoutent par le panneau qui monte
- * par-dessus l'écran. Ouvert depuis le panneau Ajouter (`initialName`, `toList`), l'écran
- * reprend le nom tapé, ouvre le panneau des ingrédients, et la recette enregistrée part sur la
- * liste.
+ * « Enregistrer » attend une modification. Les ingrédients s'écrivent un par ligne (« 200 g de
+ * lardons ») ; chacun montre en dessous le produit retenu, qu'un tap corrige, et un produit
+ * nouveau n'est créé qu'à l'enregistrement. Ouvert depuis le panneau Ajouter (`initialName`,
+ * `toList`), l'écran reprend le nom tapé, place le curseur dans les ingrédients, et la recette
+ * enregistrée part sur la liste.
  */
 function RecipeForm({
   existing,
@@ -115,49 +123,82 @@ function RecipeForm({
   const { online } = useSyncStatus();
   const [name, setName] = useState(existing?.name ?? initialName ?? '');
   const [notes, setNotes] = useState(existing?.notes ?? '');
-  const [ingredients, setIngredients] = useState<Draft[]>(
-    () => existing?.ingredients.map(draftOf) ?? [],
-  );
+  const [text, setText] = useState(() => (existing === undefined ? '' : textOf(existing, engine)));
+  const [fixes, setFixes] = useState<ReadonlyMap<string, IngredientMatch>>(new Map());
   const [nameError, setNameError] = useState<string | null>(null);
   const [ingredientsError, setIngredientsError] = useState(false);
-  const [adding, setAdding] = useState(initialName !== undefined);
+  const [choosing, setChoosing] = useState(false);
+  const [fixing, setFixing] = useState<Line | null>(null);
   const [noting, setNoting] = useState(notes !== '');
-  const [initial] = useState(() => JSON.stringify([name, notes, ingredients]));
-  const changed = JSON.stringify([name, notes, ingredients]) !== initial;
+  const [initial] = useState(() => JSON.stringify([name, notes, text]));
+  const changed = JSON.stringify([name, notes, text]) !== initial || fixes.size > 0;
   // Une mise à jour de l'app ne recharge pas la page sous une recette en cours de saisie.
   useEffect(() => (changed ? holdReload() : undefined), [changed]);
-  const [unitFor, setUnitFor] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const added = useMemo(() => new Set(ingredients.map((i) => i.productId)), [ingredients]);
 
-  const update = (productId: string, change: Partial<Draft>) =>
-    setIngredients((list) =>
-      list.map((i) => (i.productId === productId ? { ...i, ...change } : i)),
-    );
-  const append = (productId: string) =>
-    setIngredients((list) =>
-      list.some((i) => i.productId === productId)
-        ? list
-        : [...list, { productId, quantity: '', unit: null }],
-    );
-
-  const pick = async (choice: IngredientPick): Promise<boolean> => {
-    if (choice.kind === 'product') {
-      append(choice.productId);
-      return true;
-    }
-    const productName = choice.kind === 'catalog' ? choice.entry.name : choice.name;
-    let created: string | null = null;
-    const ok = await write(async () => {
-      created = await data.products.createProduct({
-        name: productName,
-        entry: choice.entry,
-        addToList: false,
-      });
+  const searchable: SearchableProduct[] = useMemo(
+    () =>
+      engine.products.map((p) => ({
+        id: p.id,
+        name: p.name,
+        catalogEntryId: p.catalogEntryId,
+        archivedAt: p.archivedAt,
+        purchaseCount: engine.purchaseCount(p.id),
+      })),
+    [engine],
+  );
+  const lines = useMemo((): Line[] => {
+    const seen = new Set<string>();
+    return parseIngredientText(text).map((parsed) => {
+      const key = normalizeName(parsed.name);
+      const fix = fixes.get(key);
+      const resolved =
+        fix === undefined
+          ? resolveIngredient(parsed, searchable)
+          : { ...parsed, match: fix, approximate: false };
+      const target = matchKey(resolved.match);
+      const repeated = seen.has(target);
+      seen.add(target);
+      return { ...resolved, key, repeated };
     });
-    if (!ok || created === null) return false;
-    append(created);
-    return true;
+  }, [text, fixes, searchable]);
+  const kept = lines.filter((line) => !line.repeated);
+  const added = useMemo(
+    () =>
+      new Set(
+        kept.flatMap((line) => (line.match.kind === 'product' ? [line.match.productId] : [])),
+      ),
+    [kept],
+  );
+
+  const appendLine = (line: string) =>
+    setText((current) =>
+      current.trim() === '' ? line : `${current.replace(/\s+$/, '')}\n${line}`,
+    );
+
+  const pickToAppend = (choice: IngredientPick): Promise<boolean> => {
+    if (choice.kind === 'product') {
+      const product = engine.productById.get(choice.productId);
+      if (product !== undefined) appendLine(product.name);
+    } else appendLine(choice.kind === 'catalog' ? choice.entry.name : choice.name);
+    return Promise.resolve(true);
+  };
+
+  const pickToFix = (choice: IngredientPick): Promise<boolean> => {
+    if (fixing !== null) {
+      const match: IngredientMatch =
+        choice.kind === 'product'
+          ? { kind: 'product', productId: choice.productId }
+          : choice.kind === 'catalog'
+            ? { kind: 'catalog', entry: choice.entry }
+            : choice.entry === null
+              ? { kind: 'new', name: choice.name }
+              : { kind: 'catalog', entry: choice.entry };
+      const key = fixing.key;
+      setFixes((map) => new Map(map).set(key, match));
+    }
+    setFixing(null);
+    return Promise.resolve(true);
   };
 
   const save = async () => {
@@ -165,7 +206,7 @@ function RecipeForm({
       setNameError('Donne un nom à ta recette');
       return;
     }
-    if (ingredients.length === 0) {
+    if (kept.length === 0) {
       setIngredientsError(true);
       return;
     }
@@ -174,11 +215,14 @@ function RecipeForm({
       ...(existing === undefined ? {} : { id: existing.id }),
       name,
       notes: notes.trim() === '' ? null : notes.trim(),
-      ingredients: ingredients.map((i) => ({
-        productId: i.productId,
-        quantity: parseQuantity(i.quantity),
-        unit: i.unit,
-      })),
+      ingredients: kept.map(({ match, quantity, unit }): IngredientInput => {
+        if (match.kind === 'product') return { productId: match.productId, quantity, unit };
+        const create =
+          match.kind === 'catalog'
+            ? { name: match.entry.name, entry: match.entry }
+            : { name: capitalize(match.name), entry: null };
+        return { create, quantity, unit };
+      }),
     };
     const ok = await write(async () => {
       const recipeId = await data.recipes.saveRecipe(input);
@@ -189,25 +233,6 @@ function RecipeForm({
     if (toList) toast.show({ message: `${name.trim()} est sur ta liste` });
     back();
   };
-
-  const unitProduct = unitFor === null ? undefined : engine.productById.get(unitFor);
-  const unitDraft = ingredients.find((i) => i.productId === unitFor);
-  const unitOptions =
-    unitProduct === undefined
-      ? []
-      : [
-          ...(INGREDIENT_UNITS.includes(unitProduct.unitLabel as (typeof INGREDIENT_UNITS)[number])
-            ? []
-            : [{ value: PRODUCT_UNIT, label: displayUnit(unitProduct.unitLabel) }]),
-          ...INGREDIENT_UNITS.map((u) => ({ value: u as string, label: displayUnit(u) })),
-        ];
-  const selectedUnit =
-    unitDraft === undefined
-      ? null
-      : (unitDraft.unit ??
-        (unitOptions.some((o) => o.value === unitProduct?.unitLabel)
-          ? (unitProduct?.unitLabel ?? null)
-          : PRODUCT_UNIT));
 
   return (
     <View className="flex-1">
@@ -228,52 +253,53 @@ function RecipeForm({
           value={name}
           placeholder="Ex. Carbonara"
           error={nameError}
-          onChangeText={(text) => {
-            setName(text);
-            if (text.trim() !== '') setNameError(null);
+          onChangeText={(value) => {
+            setName(value);
+            if (value.trim() !== '') setNameError(null);
           }}
         />
 
-        <View className="gap-1 pt-2">
-          <Text variant="title-section">Ingrédients</Text>
-          {ingredientsError && ingredients.length === 0 && (
-            <Text variant="caption" tone="alert">
-              Ajoute au moins un ingrédient
-            </Text>
-          )}
-        </View>
-        <RowGroup>
-          {ingredients.map((ingredient) => {
-            const product = engine.productById.get(ingredient.productId);
-            return (
-              <View key={ingredient.productId}>
-                <IngredientRow
-                  name={product?.name ?? '…'}
-                  quantity={ingredient.quantity}
-                  unit={ingredient.unit ?? product?.unitLabel ?? ''}
-                  onQuantity={(text) => update(ingredient.productId, { quantity: text })}
-                  onUnit={() => setUnitFor(ingredient.productId)}
-                  onRemove={() =>
-                    setIngredients((list) =>
-                      list.filter((i) => i.productId !== ingredient.productId),
+        <TextInput
+          label="Ingrédients"
+          multiline
+          autoFocus={initialName !== undefined}
+          value={text}
+          error={ingredientsError && kept.length === 0 ? 'Ajoute au moins un ingrédient' : null}
+          placeholder={'200 g de lardons\n3 oeufs\nparmesan'}
+          onChangeText={(value) => {
+            setText(value);
+            if (value.trim() !== '') setIngredientsError(false);
+          }}
+        />
+        {lines.length > 0 && (
+          <RowGroup>
+            {lines.map((line, index) => (
+              <View key={`${line.key}-${index}`}>
+                {index > 0 && <Divider />}
+                <ListRow
+                  checkbox={false}
+                  name={nameOf(line.match, engine)}
+                  nameDetail={ingredientQuantity(line.quantity, line.unit)}
+                  subtitle={hintOf(line)}
+                  dim={line.repeated}
+                  onPress={() => setFixing(line)}
+                  accessory={
+                    line.match.kind === 'product' || line.repeated ? undefined : (
+                      <Text variant="caption" tone="action">
+                        nouveau
+                      </Text>
                     )
                   }
                 />
-                <Divider />
               </View>
-            );
-          })}
-          <Pressable
-            feedback="highlight"
-            onPress={() => setAdding(true)}
-            className="min-h-row flex-row items-center justify-between gap-3 px-4 py-2"
-          >
-            <Text variant="body-strong" tone="action" className="flex-1">
-              Ajouter un ingrédient
-            </Text>
-            <Glyph icon={Plus} color="action" />
-          </Pressable>
-        </RowGroup>
+            ))}
+          </RowGroup>
+        )}
+        <Button
+          variant="text"
+          label="Choisir dans mes produits"
+          onPress={() => setChoosing(true)}
+        />
         {noting ? (
           <TextInput
             label="Note"
@@ -293,29 +319,38 @@ function RecipeForm({
             onPress={() => setNoting(true)}
           />
         )}
-
-        <OptionSheet
-          visible={unitFor !== null}
-          title="Unité"
-          options={unitOptions}
-          selected={selectedUnit}
-          onSelect={(value) => {
-            if (unitFor === null) return;
-            update(unitFor, {
-              unit: value === PRODUCT_UNIT || value === unitProduct?.unitLabel ? null : value,
-            });
-          }}
-          onClose={() => setUnitFor(null)}
-        />
       </Screen>
-      {adding && (
+      {choosing && (
         <IngredientPanel
           engine={engine}
           added={added}
-          onPick={pick}
-          onClose={() => setAdding(false)}
+          onPick={pickToAppend}
+          onClose={() => setChoosing(false)}
+        />
+      )}
+      {fixing !== null && (
+        <IngredientPanel
+          engine={engine}
+          added={added}
+          initialQuery={fixing.name}
+          onPick={pickToFix}
+          onClose={() => setFixing(null)}
         />
       )}
     </View>
   );
+}
+
+/** Le produit retenu, sous son nom à lui : celui de l'utilisateur, du catalogue, ou le tapé. */
+function nameOf(match: IngredientMatch, engine: Engine): string {
+  if (match.kind === 'product') return engine.productById.get(match.productId)?.name ?? '…';
+  if (match.kind === 'catalog') return match.entry.name;
+  return capitalize(match.name);
+}
+
+/** Ce qui mérite un coup d'œil : un produit approché, ou une ligne déjà comptée plus haut. */
+function hintOf(line: Line): string | null {
+  if (line.repeated) return 'Déjà plus haut';
+  if (line.approximate) return `Pour « ${line.name} » · touche pour changer`;
+  return null;
 }

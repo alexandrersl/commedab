@@ -56,8 +56,6 @@ export function unitWithContents(
 export const UNITS = ['pièce', 'bouteille', 'paquet', 'pot', 'g', 'kg', 'cl', 'l'] as const;
 /** Unités d'une contenance (SettingField, EF-3.3). */
 export const CONTENTS_UNITS = ['cl', 'l', 'g', 'kg'] as const;
-/** Unités d'un ingrédient ; nulle : celle du produit. */
-export const INGREDIENT_UNITS = ['g', 'kg', 'cl', 'l', 'pièce'] as const;
 
 /** Mesure qui passe à l'unité au-dessus quand elle s'y écrit juste : 1 000 g → 1 kg. */
 const LARGER: Record<string, { unit: string; factor: number }> = {

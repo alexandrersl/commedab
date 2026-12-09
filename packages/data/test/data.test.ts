@@ -291,7 +291,7 @@ describe('recettes sur la liste (EF-4.5, specs techniques 4.6)', () => {
       { product_id: a, quantity: null, deleted: 1 },
       { product_id: b, quantity: 2, deleted: 0 },
     ]);
-    expect(() =>
+    await expect(
       data.recipes.saveRecipe({
         name: 'R',
         notes: null,
@@ -300,7 +300,41 @@ describe('recettes sur la liste (EF-4.5, specs techniques 4.6)', () => {
           { productId: a, quantity: 1, unit: null },
         ],
       }),
-    ).toThrow();
+    ).rejects.toThrow('double');
+  });
+
+  it('crée à l’enregistrement les produits nouveaux de la recette, et rien si elle échoue', async () => {
+    const id = await data.recipes.saveRecipe({
+      name: 'Croque',
+      notes: null,
+      ingredients: [
+        { create: { name: "Tranches d'emmental", entry: null }, quantity: null, unit: null },
+        { create: { name: 'Jambon blanc', entry: entry('jambon-blanc') }, quantity: 2, unit: null },
+      ],
+    });
+    expect(
+      await db.getAll(
+        `SELECT p.name, p.catalog_entry_id, i.quantity FROM recipe_ingredient i
+         JOIN product p ON p.id = i.product_id WHERE i.recipe_id = ? ORDER BY p.name`,
+        [id],
+      ),
+    ).toEqual([
+      { name: 'Jambon blanc', catalog_entry_id: 'jambon-blanc', quantity: 2 },
+      { name: "Tranches d'emmental", catalog_entry_id: null, quantity: null },
+    ]);
+    const twice = await data.products.createProduct({ name: 'B', entry: null, addToList: false });
+    await expect(
+      data.recipes.saveRecipe({
+        name: 'R',
+        notes: null,
+        ingredients: [
+          { create: { name: 'Fantôme', entry: null }, quantity: null, unit: null },
+          { productId: twice, quantity: null, unit: null },
+          { productId: twice, quantity: 1, unit: null },
+        ],
+      }),
+    ).rejects.toThrow('double');
+    expect(await db.getOptional("SELECT id FROM product WHERE name = 'Fantôme'")).toBeNull();
   });
 });
 

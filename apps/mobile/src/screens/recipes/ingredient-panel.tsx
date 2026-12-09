@@ -17,19 +17,23 @@ import { size, space } from '../../theme';
 import { IngredientSearch, ingredientResults, type IngredientPick } from './ingredient-search';
 
 /**
- * Le panneau « Ajouter un ingrédient » (EF-4.2), sur le modèle du panneau Ajouter de la Liste :
- * il monte par-dessus la recette, dont le haut reste visible sous le voile, et reste ouvert
- * d'un ingrédient à l'autre. `onPick` rend vrai quand l'ingrédient est entré dans la recette.
+ * Le panneau des produits d'une recette (EF-4.2), sur le modèle du panneau Ajouter de la
+ * Liste : il monte par-dessus la recette, dont le haut reste visible sous le voile, pour
+ * choisir un produit à ajouter, ou celui d'une ligne à corriger (`initialQuery`). `onPick` rend
+ * vrai quand le choix est pris.
  */
 export function IngredientPanel({
   engine,
   added,
+  initialQuery = '',
   onPick,
   onClose,
 }: {
   engine: Engine;
   /** Produits déjà dans la recette. */
   added: ReadonlySet<string>;
+  /** Saisie de départ : le nom d'une ligne à corriger. */
+  initialQuery?: string;
   onPick: (pick: IngredientPick) => Promise<boolean>;
   onClose: () => void;
 }) {
@@ -37,7 +41,7 @@ export function IngredientPanel({
   const motion = useSheetMotion({ onClose });
   const frame = useRef<ComponentRef<typeof View>>(null);
   const keyboard = useKeyboardInset(frame, true);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const pick = (choice: IngredientPick) => {
     void onPick(choice).then((ok) => {
       if (ok) setQuery('');
