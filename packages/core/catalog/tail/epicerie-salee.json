@@ -1,0 +1,678 @@
+[
+  {
+    "id": "tagliatelles",
+    "name": "Tagliatelles",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "lasagnes",
+    "name": "Lasagnes",
+    "aliases": ["feuilles de lasagne"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "macaronis",
+    "name": "Macaronis",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pates-completes",
+    "name": "Pâtes complètes",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pates-sans-gluten",
+    "name": "Pâtes sans gluten",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "vermicelles",
+    "name": "Vermicelles",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "nouilles-de-riz",
+    "name": "Nouilles de riz",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "riz-complet",
+    "name": "Riz complet",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "riz-rond",
+    "name": "Riz rond",
+    "aliases": ["riz a dessert"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "riz-a-risotto",
+    "name": "Riz à risotto",
+    "aliases": ["arborio"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "riz-thai",
+    "name": "Riz thaï",
+    "aliases": ["riz parfume"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "boulgour",
+    "name": "Boulgour",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "polenta",
+    "name": "Polenta",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "lentilles-corail",
+    "name": "Lentilles corail",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "haricots-blancs",
+    "name": "Haricots blancs",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "flageolets",
+    "name": "Flageolets",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "cassoulet",
+    "name": "Cassoulet",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "choucroute",
+    "name": "Choucroute",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "raviolis-en-boite",
+    "name": "Raviolis en boîte",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "chili-con-carne",
+    "name": "Chili con carne",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "champignons-en-boite",
+    "name": "Champignons en boîte",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "coeurs-d-artichaut",
+    "name": "Cœurs d'artichaut",
+    "category_key": "epicerie-salee",
+    "unit_label": "bocal"
+  },
+  {
+    "id": "ratatouille",
+    "name": "Ratatouille",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "poivrons-grilles",
+    "name": "Poivrons grillés",
+    "category_key": "epicerie-salee",
+    "unit_label": "bocal"
+  },
+  {
+    "id": "tomates-sechees",
+    "name": "Tomates séchées",
+    "category_key": "epicerie-salee",
+    "unit_label": "bocal"
+  },
+  {
+    "id": "capres",
+    "name": "Câpres",
+    "category_key": "epicerie-salee",
+    "unit_label": "bocal"
+  },
+  {
+    "id": "oignons-frits",
+    "name": "Oignons frits",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "anchois",
+    "name": "Anchois",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "maquereaux-en-boite",
+    "name": "Maquereaux en boîte",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "saumon-en-boite",
+    "name": "Saumon en boîte",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "miettes-de-crabe",
+    "name": "Miettes de crabe",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "rillettes-de-thon",
+    "name": "Rillettes de thon",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "foie-gras",
+    "name": "Foie gras",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "sauce-pesto-rouge",
+    "name": "Sauce pesto rouge",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-carbonara",
+    "name": "Sauce carbonara",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-curry",
+    "name": "Sauce curry",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-barbecue",
+    "name": "Sauce barbecue",
+    "aliases": ["bbq"],
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-samourai",
+    "name": "Sauce samouraï",
+    "aliases": ["samourai"],
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-piquante",
+    "name": "Sauce piquante",
+    "aliases": ["tabasco", "sriracha", "harissa"],
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-nuoc-mam",
+    "name": "Sauce nuoc-mâm",
+    "aliases": ["nuoc mam"],
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-worcestershire",
+    "name": "Sauce worcestershire",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-bearnaise",
+    "name": "Sauce béarnaise",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-hollandaise",
+    "name": "Sauce hollandaise",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "vinaigrette",
+    "name": "Vinaigrette",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "huile-de-colza",
+    "name": "Huile de colza",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "huile-de-sesame",
+    "name": "Huile de sésame",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "huile-de-noix",
+    "name": "Huile de noix",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "huile-de-friture",
+    "name": "Huile de friture",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "vinaigre-de-cidre",
+    "name": "Vinaigre de cidre",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "gros-sel",
+    "name": "Gros sel",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "fleur-de-sel",
+    "name": "Fleur de sel",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "piment-d-espelette",
+    "name": "Piment d'Espelette",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "noix-de-muscade",
+    "name": "Noix de muscade",
+    "aliases": ["muscade"],
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "cannelle",
+    "name": "Cannelle",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "curcuma",
+    "name": "Curcuma",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "gingembre-en-poudre",
+    "name": "Gingembre en poudre",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "ras-el-hanout",
+    "name": "Ras-el-hanout",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "quatre-epices",
+    "name": "Quatre-épices",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "graines-de-sesame",
+    "name": "Graines de sésame",
+    "aliases": ["sesame"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "graines-de-courge",
+    "name": "Graines de courge",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "graines-de-tournesol",
+    "name": "Graines de tournesol",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "graines-de-chia",
+    "name": "Graines de chia",
+    "aliases": ["chia"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "graines-de-lin",
+    "name": "Graines de lin",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "ail-en-poudre",
+    "name": "Ail en poudre",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "oignon-en-poudre",
+    "name": "Oignon en poudre",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "persil-seche",
+    "name": "Persil séché",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "fond-de-veau",
+    "name": "Fond de veau",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "fumet-de-poisson",
+    "name": "Fumet de poisson",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "bouillon-de-legumes",
+    "name": "Bouillon de légumes",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "bouillon-de-volaille",
+    "name": "Bouillon de volaille",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "soupe-deshydratee",
+    "name": "Soupe déshydratée",
+    "aliases": ["soupe en sachet"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "nouilles-instantanees",
+    "name": "Nouilles instantanées",
+    "aliases": ["ramen", "nouilles express"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "taco-shells",
+    "name": "Taco shells",
+    "aliases": ["tacos"],
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "kit-fajitas",
+    "name": "Kit fajitas",
+    "aliases": ["fajitas"],
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "galettes-de-riz",
+    "name": "Galettes de riz",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pop-corn",
+    "name": "Pop-corn",
+    "aliases": ["mais a pop corn"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "tortilla-chips",
+    "name": "Tortilla chips",
+    "aliases": ["nachos"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "bretzels",
+    "name": "Bretzels",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pistaches",
+    "name": "Pistaches",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "noix-de-cajou",
+    "name": "Noix de cajou",
+    "aliases": ["cajou"],
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "amandes-grillees",
+    "name": "Amandes grillées",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "melange-aperitif",
+    "name": "Mélange apéritif",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "tapenade",
+    "name": "Tapenade",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "caviar-d-aubergine",
+    "name": "Caviar d'aubergine",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "guacamole",
+    "name": "Guacamole",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-tartare",
+    "name": "Sauce tartare",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "fecule-de-mais",
+    "name": "Fécule de maïs",
+    "aliases": ["maizena", "amidon de mais"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "farine-complete",
+    "name": "Farine complète",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "farine-de-sarrasin",
+    "name": "Farine de sarrasin",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "farine-sans-gluten",
+    "name": "Farine sans gluten",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "levure-de-boulanger",
+    "name": "Levure de boulanger",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "puree-de-tomates",
+    "name": "Purée de tomates",
+    "category_key": "epicerie-salee",
+    "unit_label": "brique"
+  },
+  {
+    "id": "pois-casses",
+    "name": "Pois cassés",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "couscous-complet",
+    "name": "Couscous complet",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "taboule-a-preparer",
+    "name": "Taboulé à préparer",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "creme-de-coco",
+    "name": "Crème de coco",
+    "category_key": "epicerie-salee",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "puree-de-cacahuetes",
+    "name": "Purée de cacahuètes",
+    "aliases": ["beurre de cacahuete"],
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "tahini",
+    "name": "Tahini",
+    "aliases": ["creme de sesame"],
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "miso",
+    "name": "Miso",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sauce-teriyaki",
+    "name": "Sauce teriyaki",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "vinaigre-de-riz",
+    "name": "Vinaigre de riz",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "algues-nori",
+    "name": "Algues nori",
+    "aliases": ["nori"],
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "riz-a-sushi",
+    "name": "Riz à sushi",
+    "category_key": "epicerie-salee",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "wasabi",
+    "name": "Wasabi",
+    "category_key": "epicerie-salee",
+    "unit_label": "tube"
+  },
+  {
+    "id": "gingembre-marine",
+    "name": "Gingembre mariné",
+    "category_key": "epicerie-salee",
+    "unit_label": "bocal"
+  },
+  {
+    "id": "sauce-aigre-douce",
+    "name": "Sauce aigre-douce",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sauce-huitre",
+    "name": "Sauce huître",
+    "category_key": "epicerie-salee",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "pate-de-curry",
+    "name": "Pâte de curry",
+    "category_key": "epicerie-salee",
+    "unit_label": "pot"
+  },
+  {
+    "id": "batonnets-de-pommes-de-terre",
+    "name": "Bâtonnets de pommes de terre",
+    "category_key": "epicerie-salee",
+    "unit_label": "sachet"
+  }
+]

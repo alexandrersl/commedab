@@ -1,0 +1,448 @@
+[
+  {
+    "id": "chicoree",
+    "name": "Chicorée",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "cafe-soluble",
+    "name": "Café soluble",
+    "aliases": ["nescafe", "cafe instantane"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "cafe-decafeine",
+    "name": "Café décaféiné",
+    "aliases": ["deca"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "the-vert",
+    "name": "Thé vert",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "the-noir",
+    "name": "Thé noir",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "rooibos",
+    "name": "Rooibos",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "lait-concentre",
+    "name": "Lait concentré",
+    "aliases": ["lait concentre sucre"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "tube"
+  },
+  {
+    "id": "sucre-roux",
+    "name": "Sucre roux",
+    "aliases": ["cassonade"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "sucre-glace",
+    "name": "Sucre glace",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "sucre-en-morceaux",
+    "name": "Sucre en morceaux",
+    "aliases": ["sucre morceaux"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "edulcorant",
+    "name": "Édulcorant",
+    "aliases": ["sucrettes"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "sirop-d-erable",
+    "name": "Sirop d'érable",
+    "category_key": "epicerie-sucree",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sirop-d-agave",
+    "name": "Sirop d'agave",
+    "category_key": "epicerie-sucree",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "extrait-de-vanille",
+    "name": "Extrait de vanille",
+    "aliases": ["vanille liquide"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "gousses-de-vanille",
+    "name": "Gousses de vanille",
+    "aliases": ["vanille"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "arome-amande-amere",
+    "name": "Arôme amande amère",
+    "category_key": "epicerie-sucree",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "fleur-d-oranger",
+    "name": "Fleur d'oranger",
+    "category_key": "epicerie-sucree",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "pepites-de-chocolat",
+    "name": "Pépites de chocolat",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "chocolat-blanc",
+    "name": "Chocolat blanc",
+    "category_key": "epicerie-sucree",
+    "unit_label": "tablette"
+  },
+  {
+    "id": "cacao-en-poudre-non-sucre",
+    "name": "Cacao en poudre non sucré",
+    "aliases": ["cacao non sucre"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "vermicelles-en-chocolat",
+    "name": "Vermicelles en chocolat",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "perles-de-sucre",
+    "name": "Perles de sucre",
+    "aliases": ["decorations gateau"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "colorant-alimentaire",
+    "name": "Colorant alimentaire",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "gelatine",
+    "name": "Gélatine",
+    "aliases": ["feuilles de gelatine"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "agar-agar",
+    "name": "Agar-agar",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "preparation-pour-gateau",
+    "name": "Préparation pour gâteau",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "preparation-pour-crepes",
+    "name": "Préparation pour crêpes",
+    "category_key": "epicerie-sucree",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "preparation-pour-pancakes",
+    "name": "Préparation pour pancakes",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "pate-d-amande",
+    "name": "Pâte d'amande",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "noix-de-coco-rapee",
+    "name": "Noix de coco râpée",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "noisettes-en-poudre",
+    "name": "Noisettes en poudre",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "poudre-a-flan",
+    "name": "Poudre à flan",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "creme-de-marrons",
+    "name": "Crème de marrons",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "lait-d-amande-sucre",
+    "name": "Lait d'amande sucré",
+    "category_key": "epicerie-sucree",
+    "unit_label": "brique"
+  },
+  {
+    "id": "cereales-au-chocolat",
+    "name": "Céréales au chocolat",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "corn-flakes",
+    "name": "Corn-flakes",
+    "aliases": ["cornflakes"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "petales-de-son",
+    "name": "Pétales de son",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "barres-de-cereales",
+    "name": "Barres de céréales",
+    "aliases": ["barres cereales"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "barres-chocolatees",
+    "name": "Barres chocolatées",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "biscuits-au-chocolat",
+    "name": "Biscuits au chocolat",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "sables",
+    "name": "Sablés",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "petits-beurre",
+    "name": "Petits-beurre",
+    "aliases": ["petit beurre"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "biscuits-fourres",
+    "name": "Biscuits fourrés",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gaufrettes",
+    "name": "Gaufrettes",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "cookies",
+    "name": "Cookies",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "speculoos",
+    "name": "Speculoos",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "boudoirs",
+    "name": "Boudoirs",
+    "aliases": ["biscuits a la cuillere"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "palets-bretons",
+    "name": "Palets bretons",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "crepes-dentelle",
+    "name": "Crêpes dentelle",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "brownies",
+    "name": "Brownies",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gateaux-moelleux",
+    "name": "Gâteaux moelleux",
+    "aliases": ["gateaux individuels"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "patisseries-orientales",
+    "name": "Pâtisseries orientales",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "chewing-gums",
+    "name": "Chewing-gums",
+    "aliases": ["chewing gum"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "sucettes",
+    "name": "Sucettes",
+    "category_key": "epicerie-sucree",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "guimauves",
+    "name": "Guimauves",
+    "aliases": ["marshmallows", "chamallows"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "reglisse",
+    "name": "Réglisse",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pates-de-fruits",
+    "name": "Pâtes de fruits",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "caramels",
+    "name": "Caramels",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "nougat",
+    "name": "Nougat",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "fruits-confits",
+    "name": "Fruits confits",
+    "category_key": "epicerie-sucree",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "pruneaux",
+    "name": "Pruneaux",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "abricots-secs",
+    "name": "Abricots secs",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "figues-seches",
+    "name": "Figues sèches",
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "cranberries-sechees",
+    "name": "Cranberries séchées",
+    "aliases": ["cranberries"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "puree-de-fruits",
+    "name": "Purée de fruits",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "gelee-de-groseille",
+    "name": "Gelée de groseille",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "marmelade",
+    "name": "Marmelade",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "pate-de-speculoos",
+    "name": "Pâte de spéculoos",
+    "category_key": "epicerie-sucree",
+    "unit_label": "pot"
+  },
+  {
+    "id": "riz-au-lait-en-boite",
+    "name": "Riz au lait en boîte",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "fruits-au-sirop",
+    "name": "Fruits au sirop",
+    "aliases": ["peches au sirop", "ananas au sirop"],
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "salade-de-fruits",
+    "name": "Salade de fruits",
+    "category_key": "epicerie-sucree",
+    "unit_label": "boîte"
+  }
+]

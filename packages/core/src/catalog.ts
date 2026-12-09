@@ -9,13 +9,24 @@ import fruitsLegumes from '../catalog/fruits-legumes.json';
 import hygieneBeaute from '../catalog/hygiene-beaute.json';
 import surgeles from '../catalog/surgeles.json';
 import viandePoissonTraiteur from '../catalog/viande-poisson-traiteur.json';
+import bebeAnimauxTail from '../catalog/tail/bebe-animaux.json';
+import boissonsTail from '../catalog/tail/boissons.json';
+import boulangerieTail from '../catalog/tail/boulangerie.json';
+import cremerieTail from '../catalog/tail/cremerie.json';
+import entretienMaisonTail from '../catalog/tail/entretien-maison.json';
+import epicerieSaleeTail from '../catalog/tail/epicerie-salee.json';
+import epicerieSucreeTail from '../catalog/tail/epicerie-sucree.json';
+import fruitsLegumesTail from '../catalog/tail/fruits-legumes.json';
+import hygieneBeauteTail from '../catalog/tail/hygiene-beaute.json';
+import surgelesTail from '../catalog/tail/surgeles.json';
+import viandePoissonTraiteurTail from '../catalog/tail/viande-poisson-traiteur.json';
 import { DEFAULT_CATEGORIES } from './categories';
 import { InvalidInputError } from './errors';
 import { normalizeName } from './normalize';
 import { isMeasure } from './units';
 
 /** Version du catalogue livré, copiée dans `product.catalog_version` (RG-8). */
-export const CATALOG_VERSION = 1;
+export const CATALOG_VERSION = 2;
 
 /** Entrée du catalogue par défaut (specs techniques 7.2). */
 export interface CatalogEntry {
@@ -32,6 +43,11 @@ export interface CatalogEntry {
   ratePerDays: number | null;
   /** Gardée pour les produits qui en viennent, plus proposée (7.6). */
   deprecated: boolean;
+  /**
+   * Entrée du cœur, avec unité, pack et rythme soignés ; fausse pour la longue traîne (nom,
+   * alias, rayon, unité, jamais de rythme), qui passe après le cœur dans la recherche (7.3, 7.5).
+   */
+  core: boolean;
 }
 
 /** Plage plausible d'un rythme du catalogue, en unités par jour (7.3). */
@@ -166,12 +182,31 @@ export function parseCatalog(
       rateQty,
       ratePerDays,
       deprecated: deprecated === true,
+      core: true,
     } as CatalogEntry);
   });
   return entries;
 }
 
-/** Catalogue livré, un fichier par rayon dans `catalog/` (7.2). */
+const TAIL: readonly unknown[] = [
+  ...hygieneBeauteTail,
+  ...bebeAnimauxTail,
+  ...entretienMaisonTail,
+  ...fruitsLegumesTail,
+  ...boulangerieTail,
+  ...epicerieSaleeTail,
+  ...epicerieSucreeTail,
+  ...boissonsTail,
+  ...cremerieTail,
+  ...viandePoissonTraiteurTail,
+  ...surgelesTail,
+];
+const tailIds = new Set(TAIL.map((item) => (item as { id?: unknown }).id));
+
+/**
+ * Catalogue livré (7.2) : le cœur, un fichier par rayon dans `catalog/`, puis la longue traîne,
+ * dans `catalog/tail/` ; vérifiés ensemble, un nom ne désignant qu'une entrée.
+ */
 export const CATALOG: readonly CatalogEntry[] = parseCatalog([
   ...hygieneBeaute,
   ...bebeAnimaux,
@@ -184,7 +219,8 @@ export const CATALOG: readonly CatalogEntry[] = parseCatalog([
   ...cremerie,
   ...viandePoissonTraiteur,
   ...surgeles,
-]);
+  ...TAIL,
+]).map((entry) => (tailIds.has(entry.id) ? { ...entry, core: false } : entry));
 
 /** Unité d'un produit créé sans entrée du catalogue (EF-2.8). */
 export const DEFAULT_UNIT_LABEL = 'pièce';

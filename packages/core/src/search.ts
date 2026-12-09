@@ -143,7 +143,12 @@ export function search({
       rank: bestRank(name, aliases, q),
     }))
     .filter((e) => e.rank !== null)
-    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || byText(a.name, b.name));
+    .sort(
+      (a, b) =>
+        (a.rank ?? 0) - (b.rank ?? 0) ||
+        Number(b.entry.core) - Number(a.entry.core) ||
+        byText(a.name, b.name),
+    );
 
   const exactProduct = (
     exactOf(productNames, (p) => [p.name], q) ?? exactOf(productNames, (p) => p.aliases, q)

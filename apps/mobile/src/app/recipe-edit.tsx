@@ -1,6 +1,7 @@
 import {
   ingredientText,
   normalizeName,
+  parseIngredientLine,
   parseIngredientText,
   resolveIngredient,
   type IngredientMatch,
@@ -87,16 +88,26 @@ function matchKey(match: IngredientMatch): string {
   return `new:${normalizeName(match.name)}`;
 }
 
-function textOf(recipe: RecipeRecord, engine: Engine): string {
-  return recipe.ingredients
-    .map((ingredient) => {
-      const product = engine.productById.get(ingredient.productId);
-      return product === undefined
-        ? null
-        : ingredientText(product.name, ingredient.quantity, ingredient.unit);
-    })
-    .filter((line): line is string => line !== null)
-    .join('\n');
+/**
+ * Le texte d'une recette enregistrée, une ligne par ingrédient, et pour chaque ligne son produit :
+ * la relecture n'a pas à le retrouver par son nom, qui peut contenir une quantité.
+ */
+function draftOf(
+  recipe: RecipeRecord | undefined,
+  engine: Engine,
+): { text: string; fixes: ReadonlyMap<string, IngredientMatch> } {
+  const lines: string[] = [];
+  const fixes = new Map<string, IngredientMatch>();
+  for (const ingredient of recipe?.ingredients ?? []) {
+    const product = engine.productById.get(ingredient.productId);
+    if (product === undefined) continue;
+    const line = ingredientText(product.name, ingredient.quantity, ingredient.unit);
+    const parsed = parseIngredientLine(line);
+    if (parsed === null) continue;
+    lines.push(line);
+    fixes.set(normalizeName(parsed.name), { kind: 'product', productId: product.id });
+  }
+  return { text: lines.join('\n'), fixes };
 }
 
 /**
@@ -123,15 +134,16 @@ function RecipeForm({
   const { online } = useSyncStatus();
   const [name, setName] = useState(existing?.name ?? initialName ?? '');
   const [notes, setNotes] = useState(existing?.notes ?? '');
-  const [text, setText] = useState(() => (existing === undefined ? '' : textOf(existing, engine)));
-  const [fixes, setFixes] = useState<ReadonlyMap<string, IngredientMatch>>(new Map());
+  const [draft] = useState(() => draftOf(existing, engine));
+  const [text, setText] = useState(draft.text);
+  const [fixes, setFixes] = useState(draft.fixes);
   const [nameError, setNameError] = useState<string | null>(null);
   const [ingredientsError, setIngredientsError] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [fixing, setFixing] = useState<Line | null>(null);
   const [noting, setNoting] = useState(notes !== '');
   const [initial] = useState(() => JSON.stringify([name, notes, text]));
-  const changed = JSON.stringify([name, notes, text]) !== initial || fixes.size > 0;
+  const changed = JSON.stringify([name, notes, text]) !== initial || fixes !== draft.fixes;
   // Une mise à jour de l'app ne recharge pas la page sous une recette en cours de saisie.
   useEffect(() => (changed ? holdReload() : undefined), [changed]);
   const [saving, setSaving] = useState(false);

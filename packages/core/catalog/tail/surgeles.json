@@ -1,0 +1,308 @@
+[
+  {
+    "id": "legumes-pour-wok",
+    "name": "Légumes pour wok",
+    "aliases": ["wok surgele"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "petits-pois-surgeles",
+    "name": "Petits pois surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "brocolis-surgeles",
+    "name": "Brocolis surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "haricots-plats-surgeles",
+    "name": "Haricots plats surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "mais-surgele",
+    "name": "Maïs surgelé",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "ratatouille-surgelee",
+    "name": "Ratatouille surgelée",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "champignons-surgeles",
+    "name": "Champignons surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "oignons-surgeles",
+    "name": "Oignons surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "ail-surgele",
+    "name": "Ail surgelé",
+    "category_key": "surgeles",
+    "unit_label": "pot"
+  },
+  {
+    "id": "puree-surgelee",
+    "name": "Purée surgelée",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pommes-de-terre-sautees",
+    "name": "Pommes de terre sautées",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "galettes-de-pommes-de-terre",
+    "name": "Galettes de pommes de terre",
+    "aliases": ["rostis"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pommes-noisettes",
+    "name": "Pommes noisettes",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "potatoes",
+    "name": "Potatoes",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "frites-au-four",
+    "name": "Frites au four",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "mangue-surgelee",
+    "name": "Mangue surgelée",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "myrtilles-surgelees",
+    "name": "Myrtilles surgelées",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "fruits-pour-smoothie",
+    "name": "Fruits pour smoothie",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pate-feuilletee-surgelee",
+    "name": "Pâte feuilletée surgelée",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "croissants-surgeles",
+    "name": "Croissants surgelés",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "pains-surgeles",
+    "name": "Pains surgelés",
+    "aliases": ["baguettes surgelees"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "quiche-surgelee",
+    "name": "Quiche surgelée",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "lasagnes-surgelees",
+    "name": "Lasagnes surgelées",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "gratin-surgele",
+    "name": "Gratin surgelé",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "cordons-bleus-surgeles",
+    "name": "Cordons bleus surgelés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "filets-de-colin-surgeles",
+    "name": "Filets de colin surgelés",
+    "aliases": ["poisson surgele"],
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "saumon-surgele",
+    "name": "Saumon surgelé",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "crevettes-surgelees",
+    "name": "Crevettes surgelées",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "moules-surgelees",
+    "name": "Moules surgelées",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "calamars-surgeles",
+    "name": "Calamars surgelés",
+    "aliases": ["anneaux de calamar"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "fruits-de-mer-surgeles",
+    "name": "Fruits de mer surgelés",
+    "aliases": ["cocktail fruits de mer"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "paella-surgelee",
+    "name": "Paëlla surgelée",
+    "aliases": ["paella"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "riz-cantonais-surgele",
+    "name": "Riz cantonais surgelé",
+    "aliases": ["riz cantonais"],
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "nems-surgeles",
+    "name": "Nems surgelés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "samoussas-surgeles",
+    "name": "Samoussas surgelés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "croque-monsieur-surgeles",
+    "name": "Croque-monsieur surgelés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "burgers-surgeles",
+    "name": "Burgers surgelés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "viande-hachee-surgelee",
+    "name": "Viande hachée surgelée",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "escalopes-de-poulet-surgelees",
+    "name": "Escalopes de poulet surgelées",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "batonnets-de-glace",
+    "name": "Bâtonnets de glace",
+    "aliases": ["esquimaux"],
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "cones-glaces",
+    "name": "Cônes glacés",
+    "aliases": ["cornets glaces"],
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "buche-glacee",
+    "name": "Bûche glacée",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "pot-de-glace-vanille",
+    "name": "Pot de glace vanille",
+    "aliases": ["glace vanille"],
+    "category_key": "surgeles",
+    "unit_label": "pot"
+  },
+  {
+    "id": "pot-de-glace-chocolat",
+    "name": "Pot de glace chocolat",
+    "aliases": ["glace chocolat"],
+    "category_key": "surgeles",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sorbet-citron",
+    "name": "Sorbet citron",
+    "category_key": "surgeles",
+    "unit_label": "pot"
+  },
+  {
+    "id": "desserts-glaces",
+    "name": "Desserts glacés",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "pate-a-tarte-surgelee",
+    "name": "Pâte à tarte surgelée",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "soupe-surgelee",
+    "name": "Soupe surgelée",
+    "category_key": "surgeles",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "galettes-de-legumes",
+    "name": "Galettes de légumes",
+    "category_key": "surgeles",
+    "unit_label": "boîte"
+  }
+]

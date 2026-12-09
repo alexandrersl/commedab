@@ -1,0 +1,344 @@
+[
+  {
+    "id": "shampoing-sec",
+    "name": "Shampoing sec",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "masque-capillaire",
+    "name": "Masque capillaire",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pot"
+  },
+  {
+    "id": "huile-pour-cheveux",
+    "name": "Huile pour cheveux",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "laque",
+    "name": "Laque",
+    "aliases": ["laque cheveux"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "elastiques-a-cheveux",
+    "name": "Élastiques à cheveux",
+    "aliases": ["chouchous"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "peigne",
+    "name": "Peigne",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "brosse-a-cheveux",
+    "name": "Brosse à cheveux",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "lait-corporel",
+    "name": "Lait corporel",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "huile-de-massage",
+    "name": "Huile de massage",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "gommage",
+    "name": "Gommage",
+    "category_key": "hygiene-beaute",
+    "unit_label": "tube"
+  },
+  {
+    "id": "demaquillant",
+    "name": "Démaquillant",
+    "aliases": ["lait demaquillant", "eau micellaire"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "lotion-tonique",
+    "name": "Lotion tonique",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "serum-visage",
+    "name": "Sérum visage",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "masque-visage",
+    "name": "Masque visage",
+    "category_key": "hygiene-beaute",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "baume-a-levres",
+    "name": "Baume à lèvres",
+    "aliases": ["stick levres"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "creme-pour-les-mains",
+    "name": "Crème pour les mains",
+    "category_key": "hygiene-beaute",
+    "unit_label": "tube"
+  },
+  {
+    "id": "creme-pour-les-pieds",
+    "name": "Crème pour les pieds",
+    "category_key": "hygiene-beaute",
+    "unit_label": "tube"
+  },
+  {
+    "id": "apres-soleil",
+    "name": "Après-soleil",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "autobronzant",
+    "name": "Autobronzant",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "vernis-a-ongles",
+    "name": "Vernis à ongles",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "lime-a-ongles",
+    "name": "Lime à ongles",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "coupe-ongles",
+    "name": "Coupe-ongles",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pince-a-epiler",
+    "name": "Pince à épiler",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "mascara",
+    "name": "Mascara",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "fond-de-teint",
+    "name": "Fond de teint",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "rouge-a-levres",
+    "name": "Rouge à lèvres",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "crayon-pour-les-yeux",
+    "name": "Crayon pour les yeux",
+    "aliases": ["eyeliner"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "parfum",
+    "name": "Parfum",
+    "aliases": ["eau de toilette"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "brossettes-interdentaires",
+    "name": "Brossettes interdentaires",
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "tetes-de-brosse-a-dents",
+    "name": "Têtes de brosse à dents",
+    "aliases": ["brossettes electriques"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "colle-pour-prothese",
+    "name": "Colle pour prothèse",
+    "category_key": "hygiene-beaute",
+    "unit_label": "tube"
+  },
+  {
+    "id": "pastilles-pour-la-gorge",
+    "name": "Pastilles pour la gorge",
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "paracetamol",
+    "name": "Paracétamol",
+    "aliases": ["doliprane", "dafalgan"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "ibuprofene",
+    "name": "Ibuprofène",
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "vitamines",
+    "name": "Vitamines",
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "thermometre",
+    "name": "Thermomètre",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "compresses",
+    "name": "Compresses",
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "desinfectant",
+    "name": "Désinfectant",
+    "aliases": ["antiseptique", "betadine"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "bande",
+    "name": "Bande",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pommade",
+    "name": "Pommade",
+    "category_key": "hygiene-beaute",
+    "unit_label": "tube"
+  },
+  {
+    "id": "spray-nasal",
+    "name": "Spray nasal",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "collyre",
+    "name": "Collyre",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "preservatifs",
+    "name": "Préservatifs",
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "test-de-grossesse",
+    "name": "Test de grossesse",
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "protege-slips",
+    "name": "Protège-slips",
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "coupe-menstruelle",
+    "name": "Coupe menstruelle",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "culottes-menstruelles",
+    "name": "Culottes menstruelles",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "bouchons-d-oreilles",
+    "name": "Bouchons d'oreilles",
+    "aliases": ["boules quies"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "talc",
+    "name": "Talc",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "creme-anti-moustiques",
+    "name": "Crème anti-moustiques",
+    "aliases": ["anti moustique", "repulsif"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "teinture-pour-cheveux",
+    "name": "Teinture pour cheveux",
+    "aliases": ["coloration"],
+    "category_key": "hygiene-beaute",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "rasoir-electrique",
+    "name": "Rasoir électrique",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tondeuse",
+    "name": "Tondeuse",
+    "category_key": "hygiene-beaute",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "lingettes-intimes",
+    "name": "Lingettes intimes",
+    "category_key": "hygiene-beaute",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gel-intime",
+    "name": "Gel intime",
+    "category_key": "hygiene-beaute",
+    "unit_label": "flacon"
+  }
+]

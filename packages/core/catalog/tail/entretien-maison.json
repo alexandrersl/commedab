@@ -1,0 +1,318 @@
+[
+  {
+    "id": "nettoyant-salle-de-bain",
+    "name": "Nettoyant salle de bain",
+    "aliases": ["anti calcaire"],
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "nettoyant-sol",
+    "name": "Nettoyant sol",
+    "aliases": ["produit sol"],
+    "category_key": "entretien-maison",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "creme-a-recurer",
+    "name": "Crème à récurer",
+    "aliases": ["cif"],
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "degraissant",
+    "name": "Dégraissant",
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "desodorisant",
+    "name": "Désodorisant",
+    "aliases": ["desodorisant wc"],
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "bougies",
+    "name": "Bougies",
+    "aliases": ["bougie"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "desherbant",
+    "name": "Désherbant",
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "anti-calcaire-lave-linge",
+    "name": "Anti-calcaire lave-linge",
+    "category_key": "entretien-maison",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "capsules-de-lessive",
+    "name": "Capsules de lessive",
+    "aliases": ["pods"],
+    "category_key": "entretien-maison",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "lessive-en-poudre",
+    "name": "Lessive en poudre",
+    "category_key": "entretien-maison",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "lessive-delicate",
+    "name": "Lessive délicate",
+    "aliases": ["lessive laine"],
+    "category_key": "entretien-maison",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "feuilles-anti-decoloration",
+    "name": "Feuilles anti-décoloration",
+    "category_key": "entretien-maison",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "sacs-aspirateur",
+    "name": "Sacs aspirateur",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "serpilliere",
+    "name": "Serpillière",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "balai",
+    "name": "Balai",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pelle-et-balayette",
+    "name": "Pelle et balayette",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "seau",
+    "name": "Seau",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "microfibres",
+    "name": "Microfibres",
+    "aliases": ["chiffons microfibre", "chiffons"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pinces-a-linge",
+    "name": "Pinces à linge",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "deboucheur",
+    "name": "Déboucheur",
+    "aliases": ["destop"],
+    "category_key": "entretien-maison",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "nettoyant-four",
+    "name": "Nettoyant four",
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "nettoyant-inox",
+    "name": "Nettoyant inox",
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "cire-pour-meubles",
+    "name": "Cire pour meubles",
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "cirage",
+    "name": "Cirage",
+    "category_key": "entretien-maison",
+    "unit_label": "tube"
+  },
+  {
+    "id": "insecticide",
+    "name": "Insecticide",
+    "aliases": ["anti fourmis", "bombe insecte"],
+    "category_key": "entretien-maison",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "anti-mites",
+    "name": "Anti-mites",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "absorbeur-d-humidite",
+    "name": "Absorbeur d'humidité",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "recharges-absorbeur-d-humidite",
+    "name": "Recharges absorbeur d'humidité",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pierre-d-argile",
+    "name": "Pierre d'argile",
+    "category_key": "entretien-maison",
+    "unit_label": "pot"
+  },
+  {
+    "id": "sacs-de-congelation-zip",
+    "name": "Sacs de congélation zip",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "boites-de-conservation",
+    "name": "Boîtes de conservation",
+    "aliases": ["tupperware"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pailles",
+    "name": "Pailles",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gobelets-jetables",
+    "name": "Gobelets jetables",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "assiettes-jetables",
+    "name": "Assiettes jetables",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "serviettes-en-papier",
+    "name": "Serviettes en papier",
+    "aliases": ["serviettes de table"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "nappe",
+    "name": "Nappe",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "briquet",
+    "name": "Briquet",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "ruban-adhesif",
+    "name": "Ruban adhésif",
+    "aliases": ["scotch"],
+    "category_key": "entretien-maison",
+    "unit_label": "rouleau"
+  },
+  {
+    "id": "sacs-de-courses",
+    "name": "Sacs de courses",
+    "aliases": ["cabas"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "recharge-de-savon",
+    "name": "Recharge de savon",
+    "category_key": "entretien-maison",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sel-de-deneigement",
+    "name": "Sel de déneigement",
+    "category_key": "entretien-maison",
+    "unit_label": "sac"
+  },
+  {
+    "id": "charbon-de-bois",
+    "name": "Charbon de bois",
+    "category_key": "entretien-maison",
+    "unit_label": "sac"
+  },
+  {
+    "id": "allume-feu",
+    "name": "Allume-feu",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "granules-de-bois",
+    "name": "Granulés de bois",
+    "aliases": ["pellets"],
+    "category_key": "entretien-maison",
+    "unit_label": "sac"
+  },
+  {
+    "id": "ampoules-led",
+    "name": "Ampoules LED",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "piles-rechargeables",
+    "name": "Piles rechargeables",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "rallonge",
+    "name": "Rallonge",
+    "category_key": "entretien-maison",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "filtres-a-cafe",
+    "name": "Filtres à café",
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "filtres-de-carafe",
+    "name": "Filtres de carafe",
+    "aliases": ["cartouches filtrantes"],
+    "category_key": "entretien-maison",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "papier-cadeau",
+    "name": "Papier cadeau",
+    "category_key": "entretien-maison",
+    "unit_label": "rouleau"
+  }
+]

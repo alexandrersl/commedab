@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CATALOG,
   ingredientText,
   parseIngredientLine,
   parseIngredientText,
@@ -94,8 +95,14 @@ describe('produit d’une ligne', () => {
   });
 
   it('garde le nom tapé quand rien ne correspond', () => {
-    expect(label("tranches d'emmental")).toBe("nouveau:tranches d'emmental");
-    expect(label("tranches d'emmental", [product('e', "Tranches d'emmental")])).toBe('produit:e');
+    expect(label('2 tranches de pain de mie maison')).toBe('catalogue:Pain de mie~');
+    expect(label('sauce secrète')).toBe('nouveau:sauce secrète');
+    expect(label('sauce secrète', [product('e', 'Sauce secrète')])).toBe('produit:e');
+  });
+
+  it('trouve la longue traîne du catalogue', () => {
+    expect(label("tranches d'emmental")).toBe("catalogue:Tranches d'emmental");
+    expect(label('3 tranches de jambon de pays')).toBe('catalogue:Jambon de pays');
   });
 
   it('relit à l’identique un ingrédient enregistré', () => {
@@ -111,5 +118,40 @@ describe('produit d’une ligne', () => {
       expect(line).toMatchObject({ quantity, unit, approximate: false });
       expect(line.match).toMatchObject({ kind: 'product' });
     }
+  });
+});
+
+describe('catalogue entier relu par la saisie des ingrédients', () => {
+  const entries = CATALOG.filter((entry) => !entry.deprecated);
+
+  it('chaque nom et alias désigne exactement son entrée', () => {
+    const wrong = entries.flatMap((entry) =>
+      [entry.name, ...entry.aliases].flatMap((text) => {
+        const { match, approximate } = resolveIngredient(parsed(text), []);
+        const ok = match.kind === 'catalog' && match.entry.id === entry.id && !approximate;
+        return ok ? [] : [`${text} → ${match.kind === 'catalog' ? match.entry.id : match.kind}`];
+      }),
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it.each([
+    [null, null],
+    [200, 'g'],
+    [2, 'pièce'],
+    [1.5, 'l'],
+  ] as const)('une recette se relit à l’identique (%s %s)', (quantity, unit) => {
+    const wrong = entries.flatMap((entry) => {
+      const line = parsed(ingredientText(entry.name, quantity, unit));
+      const { match, approximate } = resolveIngredient(line, []);
+      const ok =
+        match.kind === 'catalog' &&
+        match.entry.id === entry.id &&
+        !approximate &&
+        line.quantity === quantity &&
+        line.unit === unit;
+      return ok ? [] : [entry.name];
+    });
+    expect(wrong).toEqual([]);
   });
 });

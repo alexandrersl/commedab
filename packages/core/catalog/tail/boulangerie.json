@@ -1,0 +1,163 @@
+[
+  {
+    "id": "pain-de-seigle",
+    "name": "Pain de seigle",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pain-sans-gluten",
+    "name": "Pain sans gluten",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pain-aux-noix",
+    "name": "Pain aux noix",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pain-pita",
+    "name": "Pain pita",
+    "aliases": ["pitas"],
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pains-naan",
+    "name": "Pains naan",
+    "aliases": ["naan"],
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pain-suedois",
+    "name": "Pain suédois",
+    "aliases": ["knackebrod"],
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pain-grille",
+    "name": "Pain grillé",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "ficelle",
+    "name": "Ficelle",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pain-d-epices",
+    "name": "Pain d'épices",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "viennoiseries",
+    "name": "Viennoiseries",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pains-aux-raisins",
+    "name": "Pains aux raisins",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "chaussons-aux-pommes",
+    "name": "Chaussons aux pommes",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "muffins-anglais",
+    "name": "Muffins anglais",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "bagels",
+    "name": "Bagels",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "blinis",
+    "name": "Blinis",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "crepes",
+    "name": "Crêpes",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "galettes-de-ble-noir",
+    "name": "Galettes de blé noir",
+    "aliases": ["galettes bretonnes", "galettes sarrasin"],
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gateau-d-anniversaire",
+    "name": "Gâteau d'anniversaire",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tarte",
+    "name": "Tarte",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "eclairs",
+    "name": "Éclairs",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "croutons",
+    "name": "Croûtons",
+    "category_key": "boulangerie",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "chapelure",
+    "name": "Chapelure",
+    "category_key": "boulangerie",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "gressins",
+    "name": "Gressins",
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "fougasse",
+    "name": "Fougasse",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "focaccia",
+    "name": "Focaccia",
+    "category_key": "boulangerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pain-hot-dog",
+    "name": "Pain hot-dog",
+    "aliases": ["pains a hot dog"],
+    "category_key": "boulangerie",
+    "unit_label": "paquet"
+  }
+]

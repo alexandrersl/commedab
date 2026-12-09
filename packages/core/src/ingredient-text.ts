@@ -87,21 +87,11 @@ const VAGUE = new Set([
   'bouquets',
 ]);
 
-/** Mots qui suivent une mesure (« à soupe », « à café », « de ») ou précèdent un nom (« un »). */
-const LINKS = new Set([
-  'a',
-  'soupe',
-  'cafe',
-  's',
-  'de',
-  'du',
-  'des',
-  'un',
-  'une',
-  'la',
-  'le',
-  'les',
-]);
+/** Articles devant un nom, comparés accents compris : « dés de jambon » garde « dés ». */
+const ARTICLES = new Set(['de', 'du', 'des', 'un', 'une', 'la', 'le', 'les']);
+
+/** Mots qui suivent une mesure (« à soupe », « à café », « de ») ou précèdent un nom. */
+const LINKS = new Set(['a', 'soupe', 'cafe', 's', ...ARTICLES]);
 
 /** « d'huile » → « huile » ; rend null pour un mot sans élision. */
 function elided(word: string): string | null {
@@ -119,7 +109,7 @@ function nameOf(words: readonly string[]): string {
       rest[0] = tail;
       break;
     }
-    if (rest.length > 1 && LINKS.has(normalizeName(word))) rest.shift();
+    if (rest.length > 1 && ARTICLES.has(word.toLowerCase())) rest.shift();
     else break;
   }
   return rest.join(' ');

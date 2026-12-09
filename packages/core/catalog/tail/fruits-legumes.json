@@ -1,0 +1,439 @@
+[
+  {
+    "id": "pamplemousse",
+    "name": "Pamplemousse",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "citrons-verts",
+    "name": "Citrons verts",
+    "aliases": ["citron vert"],
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "framboises",
+    "name": "Framboises",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "myrtilles",
+    "name": "Myrtilles",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "mures",
+    "name": "Mûres",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "groseilles",
+    "name": "Groseilles",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "cerises",
+    "name": "Cerises",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "prunes",
+    "name": "Prunes",
+    "aliases": ["mirabelles", "reines claudes"],
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "figues",
+    "name": "Figues",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "grenade",
+    "name": "Grenade",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "fruit-de-la-passion",
+    "name": "Fruit de la passion",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "litchis",
+    "name": "Litchis",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "pasteque",
+    "name": "Pastèque",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "kakis",
+    "name": "Kakis",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "dattes",
+    "name": "Dattes",
+    "category_key": "fruits-legumes",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "noix-de-coco",
+    "name": "Noix de coco",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "papaye",
+    "name": "Papaye",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "rhubarbe",
+    "name": "Rhubarbe",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "chou",
+    "name": "Chou",
+    "aliases": ["chou vert"],
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "chou-rouge",
+    "name": "Chou rouge",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "chou-chinois",
+    "name": "Chou chinois",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "choux-de-bruxelles",
+    "name": "Choux de Bruxelles",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "chou-kale",
+    "name": "Chou kale",
+    "aliases": ["kale"],
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "fenouil",
+    "name": "Fenouil",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "artichauts",
+    "name": "Artichauts",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "asperges",
+    "name": "Asperges",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "asperges-vertes",
+    "name": "Asperges vertes",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "petits-pois-frais",
+    "name": "Petits pois frais",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "feves",
+    "name": "Fèves",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "mais-doux",
+    "name": "Maïs doux",
+    "aliases": ["epi de mais"],
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "navets",
+    "name": "Navets",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "panais",
+    "name": "Panais",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "topinambours",
+    "name": "Topinambours",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "celeri-rave",
+    "name": "Céleri-rave",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "celeri-branche",
+    "name": "Céleri branche",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "endives",
+    "name": "Endives",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "roquette",
+    "name": "Roquette",
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "cresson",
+    "name": "Cresson",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "laitue-romaine",
+    "name": "Laitue romaine",
+    "aliases": ["romaine"],
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "frisee",
+    "name": "Frisée",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pousses-de-soja",
+    "name": "Pousses de soja",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "champignons-shiitake",
+    "name": "Champignons shiitake",
+    "aliases": ["shiitake"],
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "pleurotes",
+    "name": "Pleurotes",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "cepes",
+    "name": "Cèpes",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "girolles",
+    "name": "Girolles",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "piment",
+    "name": "Piment",
+    "aliases": ["piment rouge"],
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "piment-vert",
+    "name": "Piment vert",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "oignons-nouveaux",
+    "name": "Oignons nouveaux",
+    "aliases": ["cebettes"],
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "ail-des-ours",
+    "name": "Ail des ours",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "patidou",
+    "name": "Patidou",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "potimarron",
+    "name": "Potimarron",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "courge-spaghetti",
+    "name": "Courge spaghetti",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "edamame",
+    "name": "Edamame",
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "haricots-plats",
+    "name": "Haricots plats",
+    "category_key": "fruits-legumes",
+    "unit_label": "kg"
+  },
+  {
+    "id": "blettes",
+    "name": "Blettes",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "radis-noir",
+    "name": "Radis noir",
+    "category_key": "fruits-legumes",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "estragon",
+    "name": "Estragon",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "thym",
+    "name": "Thym",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "romarin",
+    "name": "Romarin",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "laurier",
+    "name": "Laurier",
+    "aliases": ["feuilles de laurier"],
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "aneth",
+    "name": "Aneth",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "sauge",
+    "name": "Sauge",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "cerfeuil",
+    "name": "Cerfeuil",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "origan-frais",
+    "name": "Origan frais",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "citronnelle",
+    "name": "Citronnelle",
+    "category_key": "fruits-legumes",
+    "unit_label": "botte"
+  },
+  {
+    "id": "salade-composee",
+    "name": "Salade composée",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "crudites-rapees",
+    "name": "Crudités râpées",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "legumes-pour-soupe",
+    "name": "Légumes pour soupe",
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "legumes-a-couscous",
+    "name": "Légumes à couscous",
+    "category_key": "fruits-legumes",
+    "unit_label": "sachet"
+  },
+  {
+    "id": "fruits-coupes",
+    "name": "Fruits coupés",
+    "category_key": "fruits-legumes",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "jus-presse",
+    "name": "Jus pressé",
+    "aliases": ["jus frais"],
+    "category_key": "fruits-legumes",
+    "unit_label": "bouteille"
+  }
+]

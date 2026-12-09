@@ -1,0 +1,418 @@
+[
+  {
+    "id": "lait-ecreme",
+    "name": "Lait écrémé",
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "lait-sans-lactose",
+    "name": "Lait sans lactose",
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "lait-fermente",
+    "name": "Lait fermenté",
+    "aliases": ["lait ribot"],
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "lait-de-chevre",
+    "name": "Lait de chèvre",
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "margarine",
+    "name": "Margarine",
+    "category_key": "cremerie",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "creme-legere",
+    "name": "Crème légère",
+    "aliases": ["creme allegee"],
+    "category_key": "cremerie",
+    "unit_label": "brique"
+  },
+  {
+    "id": "creme-de-soja",
+    "name": "Crème de soja",
+    "category_key": "cremerie",
+    "unit_label": "brique"
+  },
+  {
+    "id": "creme-de-coco-cuisine",
+    "name": "Crème de coco cuisine",
+    "category_key": "cremerie",
+    "unit_label": "brique"
+  },
+  {
+    "id": "yaourts-a-boire",
+    "name": "Yaourts à boire",
+    "aliases": ["yaourt a boire"],
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "yaourts-grecs",
+    "name": "Yaourts grecs",
+    "aliases": ["yaourt grec"],
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "yaourts-au-soja",
+    "name": "Yaourts au soja",
+    "aliases": ["yaourt soja"],
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "skyr",
+    "name": "Skyr",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "petits-suisses",
+    "name": "Petits-suisses",
+    "aliases": ["petit suisse"],
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "faisselle",
+    "name": "Faisselle",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "fromage-frais",
+    "name": "Fromage frais",
+    "aliases": ["fromage a tartiner", "saint moret"],
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "mascarpone",
+    "name": "Mascarpone",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "ricotta",
+    "name": "Ricotta",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "burrata",
+    "name": "Burrata",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "emmental",
+    "name": "Emmental",
+    "aliases": ["emmental en bloc"],
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tranches-d-emmental",
+    "name": "Tranches d'emmental",
+    "aliases": ["emmental en tranches"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "gruyere",
+    "name": "Gruyère",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "beaufort",
+    "name": "Beaufort",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "abondance",
+    "name": "Abondance",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "raclette",
+    "name": "Raclette",
+    "aliases": ["fromage a raclette"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "reblochon",
+    "name": "Reblochon",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tome-de-savoie",
+    "name": "Tome de Savoie",
+    "aliases": ["tomme"],
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "morbier",
+    "name": "Morbier",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cantal",
+    "name": "Cantal",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "saint-nectaire",
+    "name": "Saint-Nectaire",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "brie",
+    "name": "Brie",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "coulommiers",
+    "name": "Coulommiers",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "munster",
+    "name": "Munster",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "maroilles",
+    "name": "Maroilles",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pont-l-eveque",
+    "name": "Pont-l'évêque",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "roquefort",
+    "name": "Roquefort",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "bleu-d-auvergne",
+    "name": "Bleu d'Auvergne",
+    "aliases": ["bleu"],
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "fourme-d-ambert",
+    "name": "Fourme d'Ambert",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "gorgonzola",
+    "name": "Gorgonzola",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "mimolette",
+    "name": "Mimolette",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "edam",
+    "name": "Edam",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "gouda",
+    "name": "Gouda",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cheddar",
+    "name": "Cheddar",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tranches-de-cheddar",
+    "name": "Tranches de cheddar",
+    "aliases": ["cheddar en tranches"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "fromage-a-fondue",
+    "name": "Fromage à fondue",
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "fromage-pour-croque-monsieur",
+    "name": "Fromage pour croque-monsieur",
+    "aliases": ["tranches a croque"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "fromage-en-portions",
+    "name": "Fromage en portions",
+    "aliases": ["portions fromage"],
+    "category_key": "cremerie",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "halloumi",
+    "name": "Halloumi",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "copeaux-de-parmesan",
+    "name": "Copeaux de parmesan",
+    "category_key": "cremerie",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "crottin-de-chavignol",
+    "name": "Crottin de chavignol",
+    "aliases": ["crottin"],
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "creme-anglaise",
+    "name": "Crème anglaise",
+    "category_key": "cremerie",
+    "unit_label": "brique"
+  },
+  {
+    "id": "mousse-au-chocolat",
+    "name": "Mousse au chocolat",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "riz-au-lait",
+    "name": "Riz au lait",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "liegeois",
+    "name": "Liégeois",
+    "aliases": ["liegeois chocolat"],
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "panna-cotta",
+    "name": "Panna cotta",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "creme-brulee",
+    "name": "Crème brûlée",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "ile-flottante",
+    "name": "Île flottante",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "tiramisu",
+    "name": "Tiramisu",
+    "category_key": "cremerie",
+    "unit_label": "pot"
+  },
+  {
+    "id": "oeufs-de-caille",
+    "name": "Œufs de caille",
+    "category_key": "cremerie",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "blancs-d-oeufs",
+    "name": "Blancs d'œufs",
+    "category_key": "cremerie",
+    "unit_label": "brique"
+  },
+  {
+    "id": "pate-sablee",
+    "name": "Pâte sablée",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pate-a-crepes",
+    "name": "Pâte à crêpes",
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "pate-a-cookies",
+    "name": "Pâte à cookies",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pate-a-pain",
+    "name": "Pâte à pain",
+    "category_key": "cremerie",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pates-fraiches",
+    "name": "Pâtes fraîches",
+    "aliases": ["tagliatelles fraiches"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "ravioles",
+    "name": "Ravioles",
+    "aliases": ["ravioles du dauphine"],
+    "category_key": "cremerie",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "kefir",
+    "name": "Kéfir",
+    "aliases": ["kefir"],
+    "category_key": "cremerie",
+    "unit_label": "bouteille"
+  }
+]

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "couches-culottes",
+    "name": "Couches-culottes",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "lait-de-croissance",
+    "name": "Lait de croissance",
+    "aliases": ["lait 2e age", "lait 3e age"],
+    "category_key": "bebe-animaux",
+    "unit_label": "brique"
+  },
+  {
+    "id": "biberon",
+    "name": "Biberon",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tetines",
+    "name": "Tétines",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "creme-pour-le-change",
+    "name": "Crème pour le change",
+    "aliases": ["creme change", "pommade bebe"],
+    "category_key": "bebe-animaux",
+    "unit_label": "tube"
+  },
+  {
+    "id": "coton-bebe",
+    "name": "Coton bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "mouche-bebe",
+    "name": "Mouche-bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "biscuits-bebe",
+    "name": "Biscuits bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "puree-bebe",
+    "name": "Purée bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "pot"
+  },
+  {
+    "id": "yaourts-bebe",
+    "name": "Yaourts bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "pot"
+  },
+  {
+    "id": "bavoirs",
+    "name": "Bavoirs",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "shampoing-bebe",
+    "name": "Shampoing bébé",
+    "category_key": "bebe-animaux",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "thermometre-de-bain",
+    "name": "Thermomètre de bain",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "graines-pour-oiseaux",
+    "name": "Graines pour oiseaux",
+    "category_key": "bebe-animaux",
+    "unit_label": "sac"
+  },
+  {
+    "id": "nourriture-pour-poissons",
+    "name": "Nourriture pour poissons",
+    "category_key": "bebe-animaux",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "foin",
+    "name": "Foin",
+    "category_key": "bebe-animaux",
+    "unit_label": "sac"
+  },
+  {
+    "id": "granules-pour-rongeurs",
+    "name": "Granulés pour rongeurs",
+    "category_key": "bebe-animaux",
+    "unit_label": "sac"
+  },
+  {
+    "id": "croquettes-chaton",
+    "name": "Croquettes chaton",
+    "category_key": "bebe-animaux",
+    "unit_label": "sac"
+  },
+  {
+    "id": "croquettes-chiot",
+    "name": "Croquettes chiot",
+    "category_key": "bebe-animaux",
+    "unit_label": "sac"
+  },
+  {
+    "id": "os-a-macher",
+    "name": "Os à mâcher",
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "antiparasitaire",
+    "name": "Antiparasitaire",
+    "aliases": ["anti puces", "pipette"],
+    "category_key": "bebe-animaux",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "shampoing-pour-chien",
+    "name": "Shampoing pour chien",
+    "category_key": "bebe-animaux",
+    "unit_label": "flacon"
+  },
+  {
+    "id": "jouet-pour-chat",
+    "name": "Jouet pour chat",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "jouet-pour-chien",
+    "name": "Jouet pour chien",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "herbe-a-chat",
+    "name": "Herbe à chat",
+    "category_key": "bebe-animaux",
+    "unit_label": "pot"
+  },
+  {
+    "id": "laisse",
+    "name": "Laisse",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "collier",
+    "name": "Collier",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "gamelle",
+    "name": "Gamelle",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "arbre-a-chat",
+    "name": "Arbre à chat",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "bac-a-litiere",
+    "name": "Bac à litière",
+    "category_key": "bebe-animaux",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "aleses",
+    "name": "Alèses",
+    "aliases": ["tapis absorbant"],
+    "category_key": "bebe-animaux",
+    "unit_label": "paquet"
+  }
+]

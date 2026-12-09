@@ -1,0 +1,666 @@
+[
+  {
+    "id": "jambon-de-pays",
+    "name": "Jambon de pays",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "jambon-fume",
+    "name": "Jambon fumé",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "poitrine-fumee",
+    "name": "Poitrine fumée",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "allumettes-de-bacon",
+    "name": "Allumettes de bacon",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "des-de-jambon",
+    "name": "Dés de jambon",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "bresaola",
+    "name": "Bresaola",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "coppa",
+    "name": "Coppa",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "pancetta",
+    "name": "Pancetta",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "rosette",
+    "name": "Rosette",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "salami",
+    "name": "Salami",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "mortadelle",
+    "name": "Mortadelle",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "andouille",
+    "name": "Andouille",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "andouillette",
+    "name": "Andouillette",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "boudin-noir",
+    "name": "Boudin noir",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "boudin-blanc",
+    "name": "Boudin blanc",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "saucisses-de-toulouse",
+    "name": "Saucisses de Toulouse",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "saucisses-de-volaille",
+    "name": "Saucisses de volaille",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "cervelas",
+    "name": "Cervelas",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "knacks-de-volaille",
+    "name": "Knacks de volaille",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "roti-de-porc",
+    "name": "Rôti de porc",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "filet-mignon-de-porc",
+    "name": "Filet mignon de porc",
+    "aliases": ["filet mignon"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "echine-de-porc",
+    "name": "Échine de porc",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "travers-de-porc",
+    "name": "Travers de porc",
+    "aliases": ["ribs"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "escalopes-de-porc",
+    "name": "Escalopes de porc",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "jarret-de-porc",
+    "name": "Jarret de porc",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "roti-de-boeuf",
+    "name": "Rôti de bœuf",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "entrecote",
+    "name": "Entrecôte",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "faux-filet",
+    "name": "Faux-filet",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "bavette",
+    "name": "Bavette",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "steak",
+    "name": "Steak",
+    "aliases": ["biftecks"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "boeuf-bourguignon",
+    "name": "Bœuf bourguignon",
+    "aliases": ["boeuf a braiser"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "pot-au-feu",
+    "name": "Pot-au-feu",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "tartare-de-boeuf",
+    "name": "Tartare de bœuf",
+    "aliases": ["tartare"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "carpaccio",
+    "name": "Carpaccio",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "escalopes-de-veau",
+    "name": "Escalopes de veau",
+    "aliases": ["veau"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "blanquette-de-veau",
+    "name": "Blanquette de veau",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "osso-buco",
+    "name": "Osso-buco",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "gigot-d-agneau",
+    "name": "Gigot d'agneau",
+    "aliases": ["agneau"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cotelettes-d-agneau",
+    "name": "Côtelettes d'agneau",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "epaule-d-agneau",
+    "name": "Épaule d'agneau",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cuisses-de-poulet",
+    "name": "Cuisses de poulet",
+    "aliases": ["pilons"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "ailes-de-poulet",
+    "name": "Ailes de poulet",
+    "aliases": ["wings"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "escalopes-de-dinde",
+    "name": "Escalopes de dinde",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "roti-de-dinde",
+    "name": "Rôti de dinde",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cuisses-de-canard",
+    "name": "Cuisses de canard",
+    "aliases": ["confit de canard"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "magret-de-canard",
+    "name": "Magret de canard",
+    "aliases": ["magret"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pintade",
+    "name": "Pintade",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "lapin",
+    "name": "Lapin",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "foies-de-volaille",
+    "name": "Foies de volaille",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "aiguillettes-de-poulet",
+    "name": "Aiguillettes de poulet",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "eminces-de-poulet",
+    "name": "Émincés de poulet",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "poulet-pane",
+    "name": "Poulet pané",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "cordon-bleu",
+    "name": "Cordon bleu",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "truite",
+    "name": "Truite",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "truite-fumee",
+    "name": "Truite fumée",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "filets-de-truite",
+    "name": "Filets de truite",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "paves-de-thon",
+    "name": "Pavés de thon",
+    "aliases": ["thon frais"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "dos-de-cabillaud",
+    "name": "Dos de cabillaud",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "colin",
+    "name": "Colin",
+    "aliases": ["lieu"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "merlu",
+    "name": "Merlu",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "sole",
+    "name": "Sole",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "dorade",
+    "name": "Dorade",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "bar",
+    "name": "Bar",
+    "aliases": ["loup"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "maquereaux",
+    "name": "Maquereaux",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "sardines-fraiches",
+    "name": "Sardines fraîches",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "kg"
+  },
+  {
+    "id": "moules",
+    "name": "Moules",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "kg"
+  },
+  {
+    "id": "huitres",
+    "name": "Huîtres",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "coquilles-saint-jacques",
+    "name": "Coquilles Saint-Jacques",
+    "aliases": ["saint jacques"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "calamars",
+    "name": "Calamars",
+    "aliases": ["encornets"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "gambas",
+    "name": "Gambas",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "langoustines",
+    "name": "Langoustines",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "kg"
+  },
+  {
+    "id": "crabe",
+    "name": "Crabe",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "poulpe",
+    "name": "Poulpe",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "kg"
+  },
+  {
+    "id": "oeufs-de-saumon",
+    "name": "Œufs de saumon",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pot"
+  },
+  {
+    "id": "tarama",
+    "name": "Tarama",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pot"
+  },
+  {
+    "id": "rillettes-de-saumon",
+    "name": "Rillettes de saumon",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pot"
+  },
+  {
+    "id": "pate-de-campagne",
+    "name": "Pâté de campagne",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "terrine-de-campagne",
+    "name": "Terrine de campagne",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "foie-gras-mi-cuit",
+    "name": "Foie gras mi-cuit",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "mousse-de-canard",
+    "name": "Mousse de canard",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "quiche",
+    "name": "Quiche",
+    "aliases": ["quiche lorraine"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "pizza-fraiche",
+    "name": "Pizza fraîche",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "tarte-salee",
+    "name": "Tarte salée",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "hachis-parmentier",
+    "name": "Hachis parmentier",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "lasagnes-preparees",
+    "name": "Lasagnes préparées",
+    "aliases": ["lasagnes a la bolognaise"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "gratin-dauphinois",
+    "name": "Gratin dauphinois",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "salade-de-pates",
+    "name": "Salade de pâtes",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "salade-piemontaise",
+    "name": "Salade piémontaise",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "carottes-rapees",
+    "name": "Carottes râpées",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "celeri-remoulade",
+    "name": "Céleri rémoulade",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "sushis",
+    "name": "Sushis",
+    "aliases": ["makis"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "nems",
+    "name": "Nems",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "samoussas",
+    "name": "Samoussas",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "falafels",
+    "name": "Falafels",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "galettes-vegetales",
+    "name": "Galettes végétales",
+    "aliases": ["steaks vegetaux"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "steaks-de-soja",
+    "name": "Steaks de soja",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "tempeh",
+    "name": "Tempeh",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "seitan",
+    "name": "Seitan",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "barquette"
+  },
+  {
+    "id": "sandwich",
+    "name": "Sandwich",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "wraps-garnis",
+    "name": "Wraps garnis",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "salade-en-bol",
+    "name": "Salade en bol",
+    "aliases": ["salade repas"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "soupe-fraiche",
+    "name": "Soupe fraîche",
+    "aliases": ["gaspacho"],
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "croque-monsieur",
+    "name": "Croque-monsieur",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "paquet"
+  },
+  {
+    "id": "feuilletes-aperitif",
+    "name": "Feuilletés apéritif",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "boîte"
+  },
+  {
+    "id": "tzatziki",
+    "name": "Tzatziki",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pot"
+  },
+  {
+    "id": "cervelle-de-canut",
+    "name": "Cervelle de canut",
+    "category_key": "viande-poisson-traiteur",
+    "unit_label": "pot"
+  }
+]

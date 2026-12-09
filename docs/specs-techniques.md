@@ -305,7 +305,7 @@ Un produit a au plus une ligne non cochée : ajouter un produit déjà présent 
 
 ### 3.4 Catalogue par défaut (hors base)
 
-Le catalogue n'est pas une table synchronisée : c'est un fichier JSON versionné livré avec l'application (section 7). Chaque entrée porte : `id` (slug stable), `name`, `aliases`, `category_key`, `unit_label`, `pack_size`, `contents_qty`, `contents_unit`, `rate_qty` et `rate_per_days` (rythme indicatif pour une personne). À la création d'un produit, les valeurs sont copiées dans `product` (`rate_qty` et `rate_per_days` dans `catalog_qty` et `catalog_per_days`) et l'origine conservée par `catalog_entry_id` et `catalog_version`.
+Le catalogue n'est pas une table synchronisée : c'est un fichier JSON versionné livré avec l'application (section 7), un cœur soigné et une longue traîne. Chaque entrée porte : `id` (slug stable), `name`, `aliases`, `category_key`, `unit_label`, `pack_size`, `contents_qty`, `contents_unit`, `rate_qty` et `rate_per_days` (rythme indicatif pour une personne). À la création d'un produit, les valeurs sont copiées dans `product` (`rate_qty` et `rate_per_days` dans `catalog_qty` et `catalog_per_days`) et l'origine conservée par `catalog_entry_id` et `catalog_version`.
 
 ### 3.5 Données dérivées, locales uniquement
 
@@ -422,7 +422,7 @@ Pour une période de `P` jours (4.7) à la date `t`, un produit est suggéré s'
 
 ### 4.6 Recettes
 
-**Saisie des ingrédients.** `parseIngredientText` lit le champ des ingrédients (EF-4.2) ligne par ligne, les virgules suivies d'une espace séparant aussi les ingrédients : quantité en tête (entier, décimale à virgule, fraction, « ½ ») suivie ou non d'une mesure (g, kg, ml, cl, l, pièce, collée ou non : « 200g »), ou mesure en fin (« lardons 200 g ») ; articles et liaisons (« de », « d' », « du ») retirés ; une mesure de cuisine (cuillère, pincée, gousse, tranche…) oublie la quantité. `resolveIngredient` donne le produit d'une ligne : le résultat exact de la recherche (7.5), à défaut, marqué approché, celui du nom sans sa mesure de cuisine ou de son début mot à mot, sans s'arrêter sur une liaison (« pommes de terre nouvelles » → Pommes de terre) ; à défaut, un produit à créer. `ingredientText` écrit un ingrédient enregistré de sorte que sa relecture rende le même produit, la même quantité et la même unité.
+**Saisie des ingrédients.** `parseIngredientText` lit le champ des ingrédients (EF-4.2) ligne par ligne, les virgules suivies d'une espace séparant aussi les ingrédients : quantité en tête (entier, décimale à virgule, fraction, « ½ ») suivie ou non d'une mesure (g, kg, ml, cl, l, pièce, collée ou non : « 200g »), ou mesure en fin (« lardons 200 g ») ; articles et liaisons (« de », « d' », « du ») retirés ; une mesure de cuisine (cuillère, pincée, gousse, tranche…) oublie la quantité. `resolveIngredient` donne le produit d'une ligne : le résultat exact de la recherche (7.5), à défaut, marqué approché, celui du nom sans sa mesure de cuisine ou de son début mot à mot, sans s'arrêter sur une liaison (« pommes de terre nouvelles » → Pommes de terre) ; à défaut, un produit à créer. `ingredientText` écrit un ingrédient enregistré de sorte que sa relecture rende la même quantité et la même unité ; l'écran de modification garde pour chaque ligne le produit enregistré, sans le rechercher par son nom. Seuls les articles (« de », « des », « la »…) sont retirés devant un nom, accents compris : « Café moulu » et « Dés de jambon » restent entiers.
 
 **Quantité requise.** Pour une recette comptée `N` fois, un ingrédient de quantité `q` et d'unité `u` requiert, en unités du produit :
 
@@ -712,7 +712,7 @@ Le catalogue est un **fichier de données livré avec l'application**, dans `pac
 
 ### 7.2 Format
 
-JSON, un fichier par rayon pour rester relisible (`packages/core/catalog/<category_key>.json`), assemblés par `core` au chargement ; les champs facultatifs sont absents plutôt que nuls. Schéma vérifié dans `core` par une fonction de validation écrite à la main (aucune dépendance, 6.1) ; une entrée :
+JSON, un fichier par rayon pour rester relisible : le cœur dans `packages/core/catalog/<category_key>.json`, la longue traîne dans `packages/core/catalog/tail/<category_key>.json`, au même format ; tous sont assemblés et vérifiés ensemble par `core` au chargement ; les champs facultatifs sont absents plutôt que nuls. Schéma vérifié dans `core` par une fonction de validation écrite à la main (aucune dépendance, 6.1) ; une entrée :
 
 ```json
 {
@@ -743,12 +743,17 @@ Un champ `catalog_version` (entier) est porté par le fichier assemblé et copi�
 
 ### 7.3 Constitution
 
-1. **Génération assistée** : Claude produit un premier jet de 250 à 300 entrées à partir de la liste des catégories, par lots de catégorie, avec consigne de rester générique et de donner des rythmes plausibles pour un adulte en France.
+1. **Génération assistée** : Claude produit un premier jet du cœur, 250 à 300 entrées à partir de la liste des catégories, par lots de catégorie, avec consigne de rester générique et de donner des rythmes plausibles pour un adulte en France.
 2. **Relecture manuelle** complète par l'auteur, qui corrige noms, alias et rythmes ; cette relecture est le vrai contrôle de qualité, l'étape 1 ne fait que gagner du temps.
 3. **Tests automatiques** sur le fichier assemblé : identifiants uniques, `category_key` existant, `pack_size` strictement positif, champs de rythme présents ensemble ou absents ensemble, rythmes dans une plage plausible (0,003 à 5 unités/jour, soit d'une unité par an à cinq par jour), contenance en g, kg, ml, cl ou l, aucun nom ni alias normalisé porté par deux entrées (un mot tapé désigne au plus une entrée).
 4. **Enrichissement par l'usage** : les produits créés par les utilisateurs sans correspondance catalogue (EF-2.8) sont agrégés côté serveur par une requête sur `product.name_normalized`, exécutée à la main par l'auteur, limitée aux comptes qui ne l'ont pas désactivée (`household.catalog_contribution`, EF-5.4, activée par défaut), ne retenant que les noms présents dans au moins 5 comptes distincts et sans aucun rattachement à un compte. Les plus fréquents sont ajoutés au catalogue, relus comme en 2. Cet usage agrégé est déclaré dans la politique de confidentialité (section 8).
 
-Taille visée au MVP : 250 à 300 entrées, soit l'essentiel des courses courantes en France ; un catalogue trop grand nuit à la recherche plus qu'il n'aide.
+Le catalogue a deux étages :
+
+- **Le cœur**, 250 à 300 entrées : l'essentiel des courses courantes en France, avec unité, pack, contenance et rythme indicatif soignés.
+- **La longue traîne**, quelques centaines d'entrées (« Tranches d'emmental », « Riz à risotto », « Sauce béarnaise ») : nom, alias, rayon et unité, contenance au besoin, jamais de rythme. Elle évite de créer à la main ce qu'on s'attend à trouver, et range le produit dans son rayon. Une simple variante d'une entrée du cœur (« Lardons fumés » pour Lardons, « Œufs bio ») n'y entre pas : elle ferait créer un second produit pour ce que l'utilisateur achète déjà. Générée comme le cœur, elle attend la même relecture (étape 2).
+
+Les tests vérifient en plus que chaque nom et alias du catalogue, saisi comme ingrédient de recette, désigne exactement son entrée, et qu'un ingrédient écrit par `ingredientText` se relit à l'identique (4.6).
 
 ### 7.4 Rayons par défaut
 
@@ -776,17 +781,18 @@ La recherche du panneau Ajouter (EF-2.7), reprise pour les ingrédients d'une re
 
 - Normalisation commune (minuscules, sans accents, sans ponctuation) des requêtes, des noms de recettes et de produits, des noms et alias du catalogue ; `product.name_normalized` est calculé à l'écriture.
 - En tête, seul, le résultat exact : le produit dont le nom normalisé est la requête, à défaut celui qu'un alias de son entrée du catalogue désigne, à défaut l'entrée du catalogue proposable dont le nom ou un alias l'est ; à chaque étape, la même comparaison au pluriel près en second lieu (`s` ou `x` final retiré des mots de plus de trois lettres). `submitResult` donne ce que la touche Entrée ajoute : ce résultat exact, sinon rien ; un nom inconnu ne se crée jamais à la touche.
-- Puis les résultats par groupes, dans cet ordre : recettes, produits de l'utilisateur (archivés compris), entrées du catalogue, puis « Créer « … » ». Dans chaque groupe, les noms qui commencent par la requête précèdent ceux dont un autre mot commence par elle, puis ceux qui la contiennent ; à égalité, les produits les plus achetés remontent (nombre d'achats). Un alias ne compte que par un début de mot (« oeuf » ne trouve pas l'entrée d'alias « boeuf haché ») ; un produit tiré du catalogue garde les alias de son entrée (`catalog_entry_id`), un produit créé sans entrée n'en a pas.
+- Puis les résultats par groupes, dans cet ordre : recettes, produits de l'utilisateur (archivés compris), entrées du catalogue, puis « Créer « … » ». Dans chaque groupe, les noms qui commencent par la requête précèdent ceux dont un autre mot commence par elle, puis ceux qui la contiennent ; à égalité, les produits les plus achetés remontent (nombre d'achats), les entrées du cœur passent avant celles de la longue traîne (7.3). Un alias ne compte que par un début de mot (« oeuf » ne trouve pas l'entrée d'alias « boeuf haché ») ; un produit tiré du catalogue garde les alias de son entrée (`catalog_entry_id`), un produit créé sans entrée n'en a pas.
 - Une entrée du catalogue dont l'utilisateur a déjà tiré un produit (même `catalog_entry_id` ou même nom normalisé) n'est pas proposée une seconde fois.
 - « Créer « … » » est toujours proposé en dernier, sauf si la requête normalisée est exactement le nom d'un produit de l'utilisateur ; si elle est exactement le nom ou un alias d'une entrée du catalogue, le produit est créé depuis cette entrée et prend son nom (EF-2.8), sauf si un produit en est déjà tiré : il est alors créé sans entrée.
 - « Créer la recette « … » » suit, dans le panneau Ajouter seulement (recherche avec recettes), sauf si la requête normalisée est exactement le nom d'une recette.
 - Avant toute saisie, « Tous tes produits » liste les produits non archivés du plus acheté au moins acheté (EF-2.2).
 - Pas de recherche floue au MVP ; les alias couvrent les variantes courantes. Une tolérance aux fautes (distance de Levenshtein sur les mots courts) est prévue si l'usage montre des échecs de recherche fréquents.
-- Volume : 300 entrées de catalogue et quelques centaines de produits, recherche en mémoire à chaque frappe sans index, sous la milliseconde.
+- Volume : un millier d'entrées de catalogue et quelques centaines de produits, recherche en mémoire à chaque frappe sans index, sous la milliseconde.
 
 ### 7.6 Mise à jour
 
-- Une nouvelle version du catalogue arrive avec une mise à jour de l'app ; elle n'écrit jamais dans `product` (RG-8).
+- Une nouvelle version du catalogue arrive avec une mise à jour de l'app ; elle n'écrit jamais dans `product` (RG-8). La version 2 ajoute la longue traîne.
+- Une entrée peut passer de la longue traîne au cœur quand elle reçoit un rythme : elle garde son `id`.
 - Les entrées ne sont jamais supprimées, seulement marquées `deprecated: true` pour rester résolubles par les produits existants.
 - Une entrée corrigée (rythme plus juste) ne touche que les produits créés après ; l'utilisateur garde ce qu'il a réglé.
 

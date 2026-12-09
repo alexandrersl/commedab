@@ -1,0 +1,229 @@
+[
+  {
+    "id": "eau-aromatisee",
+    "name": "Eau aromatisée",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "eau-de-source",
+    "name": "Eau de source",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "jus-multifruits",
+    "name": "Jus multifruits",
+    "aliases": ["multifruits"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "jus-de-pamplemousse",
+    "name": "Jus de pamplemousse",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "jus-de-raisin",
+    "name": "Jus de raisin",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "jus-de-tomate",
+    "name": "Jus de tomate",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "nectar",
+    "name": "Nectar",
+    "aliases": ["nectar d abricot"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "smoothie",
+    "name": "Smoothie",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "soda-sans-sucre",
+    "name": "Soda sans sucre",
+    "aliases": ["coca zero", "cola light"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "soda-a-l-orange",
+    "name": "Soda à l'orange",
+    "aliases": ["orangina"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "tonic",
+    "name": "Tonic",
+    "aliases": ["schweppes"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "ginger-beer",
+    "name": "Ginger beer",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "boisson-energisante",
+    "name": "Boisson énergisante",
+    "aliases": ["red bull"],
+    "category_key": "boissons",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "boisson-isotonique",
+    "name": "Boisson isotonique",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "kombucha",
+    "name": "Kombucha",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "lait-de-riz",
+    "name": "Lait de riz",
+    "category_key": "boissons",
+    "unit_label": "brique"
+  },
+  {
+    "id": "lait-d-avoine-barista",
+    "name": "Lait d'avoine barista",
+    "category_key": "boissons",
+    "unit_label": "brique"
+  },
+  {
+    "id": "biere-sans-alcool",
+    "name": "Bière sans alcool",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "biere-ambree",
+    "name": "Bière ambrée",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "cidre",
+    "name": "Cidre",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "pastis",
+    "name": "Pastis",
+    "aliases": ["ricard"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "whisky",
+    "name": "Whisky",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "rhum",
+    "name": "Rhum",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "vodka",
+    "name": "Vodka",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "gin",
+    "name": "Gin",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "aperitif",
+    "name": "Apéritif",
+    "aliases": ["martini", "porto"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "liqueur",
+    "name": "Liqueur",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "creme-de-cassis",
+    "name": "Crème de cassis",
+    "aliases": ["cassis"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "prosecco",
+    "name": "Prosecco",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "vin-petillant",
+    "name": "Vin pétillant",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "vin-de-cuisine",
+    "name": "Vin de cuisine",
+    "aliases": ["vin blanc sec"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "panache",
+    "name": "Panaché",
+    "category_key": "boissons",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "cafe-en-canette",
+    "name": "Café en canette",
+    "category_key": "boissons",
+    "unit_label": "pièce"
+  },
+  {
+    "id": "sirop-de-citron",
+    "name": "Sirop de citron",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "sirop-d-orgeat",
+    "name": "Sirop d'orgeat",
+    "aliases": ["orgeat"],
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  },
+  {
+    "id": "jus-de-citron",
+    "name": "Jus de citron",
+    "category_key": "boissons",
+    "unit_label": "bouteille"
+  }
+]

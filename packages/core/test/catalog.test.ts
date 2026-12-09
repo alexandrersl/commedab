@@ -28,9 +28,16 @@ function rejects(raw: unknown[], field: string): void {
 }
 
 describe('catalogue livré (specs techniques 7.3)', () => {
-  it('compte 250 à 300 entrées, toutes valides au chargement', () => {
-    expect(CATALOG.length).toBeGreaterThanOrEqual(250);
-    expect(CATALOG.length).toBeLessThanOrEqual(300);
+  it('compte un cœur de 250 à 300 entrées, toutes valides au chargement', () => {
+    const core = CATALOG.filter((e) => e.core);
+    expect(core.length).toBeGreaterThanOrEqual(250);
+    expect(core.length).toBeLessThanOrEqual(300);
+  });
+
+  it('ne donne aucun rythme à la longue traîne', () => {
+    const tail = CATALOG.filter((e) => !e.core);
+    expect(tail.length).toBeGreaterThan(0);
+    for (const entry of tail) expect(entry).toMatchObject({ rateQty: null, ratePerDays: null });
   });
 
   it('couvre chaque rayon par défaut', () => {
@@ -60,6 +67,7 @@ describe('validation du catalogue', () => {
         rateQty: 1,
         ratePerDays: 7,
         deprecated: false,
+        core: true,
       },
       {
         id: 'sel',
@@ -73,6 +81,7 @@ describe('validation du catalogue', () => {
         rateQty: null,
         ratePerDays: null,
         deprecated: false,
+        core: true,
       },
     ]);
   });
