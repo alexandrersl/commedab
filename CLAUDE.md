@@ -3,15 +3,34 @@
 Liste de courses qui apprend les habitudes de son utilisateur : estime le stock
 à partir des achats, propose ce qui va manquer. Jamais d'inventaire.
 
-Les spécifications font foi. Avant toute décision non couverte ici, les lire :
+## Invariants (specs fonctionnelles 2.5)
+
+Ils font la valeur de l'app et la distinguent ; tout le reste se discute.
+
+1. Jamais d'inventaire ni de saisie de quantité en stock : le stock est déduit
+   des achats.
+2. Cocher = acheter. Un ajout à la main dit « il en manque ».
+3. L'app propose ce qui va manquer, avec une justification en langage courant.
+4. Une recette n'ajoute que ce qui manque d'après le stock estimé.
+5. Utilisable comme une liste ordinaire : aucun paramètre exigé, ni « rythme »
+   ni « stock » à l'écran.
+6. Hors ligne d'abord : aucune action n'attend le réseau.
+7. Chaque suggestion s'explique en une phrase ; le moteur peut se complexifier
+   si les suggestions y gagnent.
+
+## Specs
+
+Les specs décrivent l'app telle qu'elle est ; elles ne sont pas un contrat.
+Les lire avant de toucher un comportement, pour savoir ce qui existe :
 
 - `docs/specs-fonctionnelles.md` (exigences EF-x.y, règles RG-x, ENF-x)
 - `docs/specs-techniques.md` (sections 1 à 11)
 
 `docs/design/` décrit l'apparence (design system, composants, `tokens.json`,
-maquettes) ; les specs gagnent sur le comportement.
-
-Une règle de ce fichier qui contredit les specs est un bug de ce fichier.
+maquettes). Quand une meilleure solution existe, la proposer plutôt que de
+s'aligner sur le texte ; une fois décidée, mettre les specs à jour dans le
+même commit que le code. Seuls les invariants ne se négocient pas sans
+l'accord explicite de l'utilisateur.
 
 ## Stack
 
@@ -62,7 +81,9 @@ dans `data` derrière une interface.
   catalogue sous 5 intervalles ; aucun ajustement explicite (RG-5).
 - Seul événement : l'achat. Un ajout manuel à la liste est une ancre de stock
   à 0 (specs techniques 4.4). Rythme et stock en unités, liste en packs.
-- Pas de statistique au-delà d'une médiane, pas d'apprentissage automatique.
+- Plus de finesse est bienvenue si elle améliore les suggestions, à condition
+  que chaque suggestion reste justifiable en une phrase et que la formule
+  parte d'une fixture.
 
 ## Interface (ENF-8)
 

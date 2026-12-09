@@ -2,7 +2,7 @@
 
 ## 1. Objet du document
 
-Le présent document définit les spécifications fonctionnelles de la version minimale (MVP) d'une application de gestion de liste de courses fondée sur l'estimation du stock domestique. Il décrit le périmètre, les concepts, les règles de gestion et les exigences fonctionnelles et non fonctionnelles. Les choix techniques (architecture, stack, modèle physique de données) font l'objet d'un document distinct.
+Le présent document décrit le comportement de Commedab, une application de liste de courses fondée sur l'estimation du stock domestique : le périmètre, les concepts, les règles de gestion et les exigences fonctionnelles et non fonctionnelles. Il décrit l'application telle qu'elle est et non un contrat : seuls les invariants (2.5) font foi ; tout le reste se change dès qu'on trouve mieux, le document suivant le code. Les choix techniques (architecture, stack, modèle physique de données) font l'objet d'un document distinct.
 
 | Version | Date | Statut |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Le présent document définit les spécifications fonctionnelles de la version m
 | 1.1 | 20/10/2026 | Alignée avec les spécifications techniques (compte, rythme appris, règle RG-5, produits créés à la volée, catégorie différable) |
 | 1.2 | 30/10/2026 | Alignée avec les maquettes haute fidélité (`docs/design/`) : parcours du compte, produits archivés, réglages de la fiche, recettes, états transverses |
 | 1.3 | 30/10/2026 | Revue des maquettes corrigées : bouton unique sur la fiche produit, nom, rayon et contenance avec son unité dans les réglages, ajout limité aux manquants sur la fiche recette, nouvel essai d'une écriture refusée |
+| 2.0 | 09/12/2026 | Après usage réel : le document décrit l'existant ; seuls les invariants (2.5) font foi ; le hors-périmètre devient une liste de sujets non traités |
 
 L'apparence des écrans (couleurs, typographie, composants, textes de référence) est décrite dans `docs/design/` ; ce document en fixe le comportement, et prime en cas de désaccord.
 
@@ -35,6 +36,18 @@ L'application doit pouvoir être utilisée comme une liste de courses ordinaire,
 
 Ces objectifs s'apprécient à l'usage, sur plusieurs semaines de courses réelles ; l'application ne calcule aucun indicateur.
 
+### 2.5 Invariants
+
+Ils font la valeur de l'application et la distinguent de l'offre existante (`docs/etude-de-marche.md`). Le reste de ce document décrit des choix, révisables dès qu'on trouve mieux ; ceux-ci ne changent que par une décision explicite.
+
+1. Jamais d'inventaire ni de saisie de quantité en stock : le stock est déduit des achats.
+2. Cocher une ligne, c'est acheter ; ajouter un produit à la main, c'est dire qu'il en manque.
+3. L'application propose ce qui va manquer, avec une justification en langage courant.
+4. Une recette n'ajoute à la liste que ce qui manque d'après le stock estimé.
+5. Elle s'utilise comme une liste ordinaire : aucun paramètre exigé, ni « rythme » ni « stock » à l'écran (2.3).
+6. Hors ligne d'abord : aucune action n'attend le réseau.
+7. Chaque suggestion s'explique en une phrase. Le moteur peut se complexifier si la qualité des suggestions y gagne.
+
 ## 3. Périmètre
 
 ### 3.1 Décisions de cadrage
@@ -54,9 +67,9 @@ Ces objectifs s'apprécient à l'usage, sur plusieurs semaines de courses réell
 | Fin des courses | Aucune action : les achats espacés de moins de 3 h forment une session, qui se termine d'elle-même | Un bouton « Terminer » s'oublie, et l'oubli fausse les dates d'achat |
 | Période de la liste | Jamais demandée ni affichée : déduite du rythme des courses | Une question de plus à chaque liste, dont la réponse se lit dans l'historique |
 
-### 3.2 Hors périmètre du MVP
+### 3.2 Sujets non traités à ce jour
 
-Les fonctionnalités suivantes sont explicitement exclues : partage de la liste entre plusieurs comptes, planification des repas par créneau, lecture de codes-barres, catalogue de recettes et suggestions, profils par enseigne, suivi des prix, durée de conservation et alertes de péremption, notifications push, import de tickets de caisse, saisie en langage naturel.
+Rien n'est exclu par principe, hors ce qui contredirait un invariant (2.5). Ne sont pas traités aujourd'hui : partage de la liste entre plusieurs comptes, planification des repas par créneau, lecture de codes-barres, catalogue de recettes et suggestions, profils par enseigne, suivi des prix, durée de conservation et alertes de péremption, notifications push, import de tickets de caisse.
 
 ## 4. Acteurs
 

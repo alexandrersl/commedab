@@ -2,7 +2,7 @@
 
 ## Objet et statut
 
-Ce document fixe les choix techniques de l'application décrite dans les spécifications fonctionnelles v1 (MVP pour un utilisateur, stock estimé sans inventaire) et éclairée par l'étude de marché. Il est rédigé décision par décision, dans l'ordre où elles se contraignent ; chaque section porte un statut.
+Ce document fixe les choix techniques de l'application décrite dans les spécifications fonctionnelles v1 (MVP pour un utilisateur, stock estimé sans inventaire) et éclairée par l'étude de marché. Il est rédigé décision par décision, dans l'ordre où elles se contraignent ; chaque section porte un statut. Comme les spécifications fonctionnelles, il décrit l'existant et se révise dès qu'on trouve mieux ; seuls les invariants (2.5 FS) font foi.
 
 Contraintes de départ, indépendantes des choix :
 
