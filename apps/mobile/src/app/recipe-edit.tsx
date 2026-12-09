@@ -10,7 +10,7 @@ import {
 import type { IngredientInput, RecipeRecord } from '@commedab/data';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { Button } from '../components/button';
 import { Divider, ListRow, RowGroup } from '../components/list-row';
 import { Screen } from '../components/screen';
@@ -163,6 +163,7 @@ function RecipeForm({
     });
   }, [text, fixes, searchable]);
   const kept = lines.filter((line) => !line.repeated);
+  const lineCount = text.split('\n').length;
   const added = useMemo(
     () =>
       new Set(
@@ -262,6 +263,8 @@ function RecipeForm({
         <TextInput
           label="Ingrédients"
           multiline
+          // Sur le web, le champ ne grandit pas de lui-même avec son texte.
+          {...(Platform.OS === 'web' ? { numberOfLines: Math.max(4, lineCount + 1) } : {})}
           autoFocus={initialName !== undefined}
           value={text}
           error={ingredientsError && kept.length === 0 ? 'Ajoute au moins un ingrédient' : null}
