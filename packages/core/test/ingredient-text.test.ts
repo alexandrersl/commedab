@@ -102,6 +102,8 @@ describe('produit d’une ligne', () => {
 
   it('trouve la longue traîne du catalogue', () => {
     expect(label("tranches d'emmental")).toBe("catalogue:Tranches d'emmental");
+    expect(label("4 tranches d'emmental")).toBe("catalogue:Tranches d'emmental");
+    expect(label('2 gousses d’ail')).toBe('catalogue:Ail');
     expect(label('3 tranches de jambon de pays')).toBe('catalogue:Jambon de pays');
   });
 

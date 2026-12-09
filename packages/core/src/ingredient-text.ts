@@ -11,6 +11,8 @@ export interface ParsedIngredient {
   quantity: number | null;
   /** Nulle : l'unité du produit. */
   unit: 'g' | 'kg' | 'ml' | 'cl' | 'l' | 'pièce' | null;
+  /** Le nom précédé de sa mesure de cuisine (« tranches d'emmental »), cherché en premier. */
+  measured: string | null;
 }
 
 /** Produit retenu pour une ligne : à l'utilisateur, tiré du catalogue, ou à créer. */
@@ -169,6 +171,7 @@ export function parseIngredientLine(line: string): ParsedIngredient | null {
   let unit: ParsedIngredient['unit'] = null;
   let vague = false;
   let rest = words;
+  let measured: string | null = null;
 
   const first = words[0] ?? '';
   const stuck = glued(first);
@@ -189,6 +192,7 @@ export function parseIngredientLine(line: string): ParsedIngredient | null {
       rest = rest.slice(1);
     } else if (VAGUE.has(next.split(' ')[0] ?? '') && rest.length > 1) {
       vague = true;
+      measured = rest.join(' ');
       rest = rest.slice(1);
     }
   } else if (words.length > 1) {
@@ -217,7 +221,9 @@ export function parseIngredientLine(line: string): ParsedIngredient | null {
   }
   const name = nameOf(rest).replace(/^[\s.,;:]+|[\s.,;:]+$/g, '');
   if (normalizeName(name) === '') return null;
-  return vague ? { text, name, quantity: null, unit: null } : { text, name, quantity, unit };
+  return vague
+    ? { text, name, quantity: null, unit: null, measured }
+    : { text, name, quantity, unit, measured: null };
 }
 
 /** Lignes du texte d'une recette ; « sel, poivre » donne deux lignes, « 1,5 kg » une. */
@@ -250,6 +256,8 @@ export function resolveIngredient(
   products: readonly SearchableProduct[],
   catalog: readonly CatalogEntry[] = CATALOG,
 ): ResolvedIngredient {
+  const whole = parsed.measured === null ? null : exactMatch(parsed.measured, products, catalog);
+  if (whole !== null) return { ...parsed, match: whole, approximate: false };
   const exact = exactMatch(parsed.name, products, catalog);
   if (exact !== null) return { ...parsed, match: exact, approximate: false };
   const bare = withoutMeasure(parsed.name);
