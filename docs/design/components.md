@@ -172,13 +172,13 @@ Les états d'écran qui ne sont pas du contenu : chargement, vide, hors ligne, e
 
 ## SuggestionRow
 
-Une suggestion du moteur, sous le titre « Comme d'hab chef ? » : nom en `body-strong`, justification en `caption` (une phrase, en langage courant, qui dit pourquoi), bouton contour « Ajouter N ».
+Une suggestion du moteur, sous le titre « Comme d'hab chef ? » : nom en `body-strong`, justification en `caption` (une phrase, en langage courant, qui dit pourquoi), bouton contour « Ajouter N », puis une croix (`X`, `icon-sm`, `ink-muted`, zone de tap de 44px) qui la refuse, sans texte.
 
-Le bloc des suggestions s'affiche toujours en entier, avant « Tous tes produits ». Une suggestion ignorée revient la fois suivante ; il n'y a pas de bouton pour la refuser. Une fois ajoutée, le bouton devient le stepper et la ligne reste à sa place jusqu'à la fermeture du panneau.
+Le bloc des suggestions s'affiche toujours en entier, avant « Tous tes produits ». La croix retire la ligne aussitôt et affiche le toast « Lait retiré des suggestions », avec « Annuler » ; une suggestion ignorée revient la fois suivante. Une fois ajoutée, le bouton devient le stepper, la croix disparaît, et la ligne reste à sa place jusqu'à la fermeture du panneau.
 
 États : chargement (deux lignes de squelette), aucune suggestion (le bloc disparaît, le titre aussi : on n'affiche pas « Rien à suggérer »).
 
-Le consommateur fournit la liste des suggestions `{product, quantity, reason}` et `onAdd`.
+Le consommateur fournit la liste des suggestions `{product, quantity, reason}`, `onAdd` et `onDecline`.
 
 ## TabBar
 
@@ -198,7 +198,7 @@ Le lien d'aide d'un champ (« Mot de passe oublié ? ») est un bouton texte ali
 
 Un message bref en bas d'écran, au-dessus de la barre d'onglets, pour une action dont le résultat n'est **pas visible sous le doigt**. Jamais pour une coche, un stepper, un ajout depuis le panneau Ajouter, un réglage modifié sur place.
 
-Quand : une recette ajoutée depuis sa fiche (« 2 produits ajoutés à la liste »), un export lancé, une erreur d'écriture (« Pas enregistré, réessayer »), le retour en ligne après une synchronisation.
+Quand : une recette ajoutée depuis sa fiche (« 2 produits ajoutés à la liste »), une suggestion refusée (avec « Annuler »), un export lancé, une erreur d'écriture (« Pas enregistré, réessayer »), le retour en ligne après une synchronisation.
 
 Formes : neutre (fond `ink`, texte `ground`, action optionnelle en `action-soft`), erreur (`is-error`, fond `alert-soft`, texte et bordure `alert`, action obligatoire : « Réessayer », ou « Abandonner » après trois refus du serveur, EF-6.4). Entrée en `duration-base` par le bas, disparition après 4 s, ou 8 s avec action (`timeout-toast`, `timeout-toast-action`) ; un seul toast à la fois, le nouveau remplace l'ancien. Pas d'icône, pas de titre.
 

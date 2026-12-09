@@ -1,0 +1,36 @@
+{
+  "id": "T54",
+  "scenario": "Suggestion refusée, des courses se terminent ensuite : à l'ouverture suivante, elle revient pour ce qui manque",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    },
+    {
+      "id": "pain"
+    }
+  ],
+  "purchases": [
+    {
+      "productId": "pain",
+      "quantity": 1,
+      "occurredAt": "2026-10-03T10:00:00"
+    }
+  ],
+  "now": "2026-10-03T18:00:00",
+  "periodDays": 7,
+  "expected": {
+    "states": {
+      "lait": {
+        "stock": 5
+      }
+    },
+    "suggestions": [
+      {
+        "productId": "lait",
+        "quantity": 2
+      }
+    ]
+  }
+}

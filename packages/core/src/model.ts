@@ -24,6 +24,8 @@ export interface Product {
   catalogQty: number | null;
   catalogPerDays: number | null;
   archivedAt: LocalDateTime | null;
+  /** Dernier refus d'une suggestion : « j'en ai encore » (4.4). */
+  declinedAt: LocalDateTime | null;
 }
 
 /** Achat : seul événement de stock (`stock_event` de type `purchased`). */

@@ -32,6 +32,8 @@ function suggestionsOf(s: (typeof all)[number]) {
     states: statesOf(s, s.fixture.now),
     periodDays,
     list: viewOf(s),
+    now: s.fixture.now,
+    openedAt: s.fixture.openedAt ?? s.fixture.now,
   });
 }
 

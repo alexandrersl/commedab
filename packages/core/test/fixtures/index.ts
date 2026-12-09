@@ -34,6 +34,14 @@ import T49 from './T49.json';
 import T50 from './T50.json';
 import T51 from './T51.json';
 import T52 from './T52.json';
+import T53 from './T53.json';
+import T54 from './T54.json';
+import T55 from './T55.json';
+import T56 from './T56.json';
+import T57 from './T57.json';
+import T58 from './T58.json';
+import T59 from './T59.json';
+import T60 from './T60.json';
 
 export const fixtures: Fixture[] = [
   T01,
@@ -70,4 +78,12 @@ export const fixtures: Fixture[] = [
   T50,
   T51,
   T52,
+  T53,
+  T54,
+  T55,
+  T56,
+  T57,
+  T58,
+  T59,
+  T60,
 ].map(parseFixture);

@@ -4,6 +4,8 @@ import {
   packUnits,
   productDraft,
   productState,
+  resolvePeriod,
+  shoppingSessions,
   type CatalogEntry,
   type LineOrigin,
   type ListLine,
@@ -233,6 +235,37 @@ export function createData(
       );
     },
 
+    /**
+     * La croix d'une suggestion : « j'en ai encore » (EF-2.6, 4.4). Rend la date du refus
+     * précédent, de quoi l'annuler par `restoreDecline`.
+     */
+    declineSuggestion(productId: string): Promise<string | null> {
+      const at = stored(now());
+      return db.writeTransaction(async (tx) => {
+        const row = await tx.getOptional<{ declined_at: string | null }>(
+          'SELECT declined_at FROM product WHERE id = ?',
+          [productId],
+        );
+        if (row === null) throw new Error(`Produit inconnu : ${productId}`);
+        await tx.execute('UPDATE product SET declined_at = ?, updated_at = ? WHERE id = ?', [
+          at,
+          at,
+          productId,
+        ]);
+        return row.declined_at;
+      });
+    },
+
+    restoreDecline(productId: string, previous: string | null): Promise<void> {
+      return db.writeTransaction(async (tx) => {
+        await tx.execute('UPDATE product SET declined_at = ?, updated_at = ? WHERE id = ?', [
+          previous,
+          stored(now()),
+          productId,
+        ]);
+      });
+    },
+
     /** Coche la ligne et crée son achat, daté de la coche (EF-1.3, 5.5). */
     checkLine(lineId: string): Promise<void> {
       return db.writeTransaction(async (tx) => {
@@ -326,6 +359,7 @@ export function createData(
         const products = new Map((await readProducts(tx)).map((p) => [p.id, p]));
         const purchases = await readPurchases(tx);
         const lines = await readListLines(tx);
+        const { days } = resolvePeriod(shoppingSessions(purchases.map((p) => p.occurredAt)));
         const states = new Map<string, ProductState>();
         for (const { productId } of recipe.ingredients) {
           const product = products.get(productId);
@@ -337,6 +371,7 @@ export function createData(
               purchases.filter((p) => p.productId === productId),
               lines.filter((l) => l.productId === productId),
               local(at),
+              days,
             ),
           );
         }

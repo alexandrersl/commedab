@@ -1,0 +1,30 @@
+{
+  "id": "T57",
+  "scenario": "Ajout manuel après un refus : l'ajout, plus récent, fait l'ancre à zéro",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    }
+  ],
+  "purchases": [],
+  "listLines": [
+    {
+      "productId": "lait",
+      "origin": "manual",
+      "createdAt": "2026-10-02T10:00:00"
+    }
+  ],
+  "now": "2026-10-02T12:00:00",
+  "periodDays": 7,
+  "expected": {
+    "states": {
+      "lait": {
+        "stock": 0,
+        "anchorAt": "2026-10-02T10:00:00"
+      }
+    },
+    "suggestions": []
+  }
+}

@@ -136,6 +136,7 @@ const product = object(
     catalogQty: nullable(number),
     catalogPerDays: nullable(number),
     archivedAt: nullable(string),
+    declinedAt: nullable(string),
   },
   ['id'],
 );

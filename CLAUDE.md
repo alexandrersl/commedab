@@ -79,8 +79,9 @@ dans `data` derrière une interface.
   formules. Toute modification du moteur commence par une fixture.
 - Médiane des 5 derniers intervalles ; 3 achats minimum ; bornes 0,5× à 2× du
   catalogue sous 5 intervalles ; aucun ajustement explicite (RG-5).
-- Seul événement : l'achat. Un ajout manuel à la liste est une ancre de stock
-  à 0 (specs techniques 4.4). Rythme et stock en unités, liste en packs.
+- Événement de stock : l'achat. Un ajout manuel à la liste est une ancre de
+  stock à 0 ; un refus de suggestion (`product.declined_at`), une ancre à
+  `r × P` (specs techniques 4.4). Rythme et stock en unités, liste en packs.
 - Plus de finesse est bienvenue si elle améliore les suggestions, à condition
   que chaque suggestion reste justifiable en une phrase et que la formule
   parte d'une fixture.
@@ -95,7 +96,8 @@ dans `data` derrière une interface.
 - Un geste = une action, sans confirmation (sauf la suppression d'une recette,
   du compte, ou d'un produit pris dans des recettes). Sur la Liste, on annule par le geste inverse (décocher), sans
   message éphémère ; la suppression d'un achat s'annule par message éphémère.
-- Une suggestion ne se refuse pas ; ignorée, elle revient.
+- Une suggestion se refuse d'une croix, sans texte : « j'en ai encore »
+  (EF-2.6) ; ignorée, elle revient.
 - Tout fonctionne hors ligne ; aucune action n'attend le réseau.
 - Aucune valeur visuelle en dur : couleurs, tailles, rayons et durées viennent
   de `docs/design/tokens.json` (specs techniques 11). Icônes Phosphor, jeu fermé.

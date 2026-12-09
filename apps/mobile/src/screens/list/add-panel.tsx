@@ -25,6 +25,7 @@ import { OptionSheet } from '../../components/setting-field';
 import { SkeletonRows } from '../../components/states';
 import { SuggestionRow } from '../../components/suggestion-row';
 import { Text } from '../../components/text';
+import { useToast } from '../../components/toast';
 import { shortEstimate, suggestionReason } from '../../copy/estimate';
 import { displayUnit, packsLabel } from '../../copy/words';
 import { useEngine } from '../../data/engine';
@@ -97,6 +98,7 @@ export function AddPanel({ onClose }: { onClose: () => void }) {
   const engine = useEngine();
   const data = useData();
   const write = useWrite();
+  const toast = useToast();
   const pending = usePendingIds();
   const insets = useSafeAreaInsets();
   const motion = useSheetMotion({ onClose });
@@ -109,8 +111,39 @@ export function AddPanel({ onClose }: { onClose: () => void }) {
     null,
   );
   const [choosingCategory, setChoosingCategory] = useState(false);
-  // Les suggestions restent à leur place jusqu'à la fermeture, même ajoutées (SuggestionRow).
-  const [suggestions] = useState<Suggestion[]>(() => engine.suggestions);
+  // Les suggestions restent à leur place jusqu'à la fermeture, même ajoutées (SuggestionRow) ;
+  // seule la croix en retire une.
+  const [opened] = useState<Suggestion[]>(() => engine.suggestions);
+  const [declined, setDeclined] = useState<ReadonlySet<string>>(new Set());
+  const suggestions = opened.filter((s) => !declined.has(s.productId));
+  const toggleDeclined = (productId: string, on: boolean) =>
+    setDeclined((set) => {
+      const next = new Set(set);
+      if (on) next.add(productId);
+      else next.delete(productId);
+      return next;
+    });
+  const decline = async (productId: string, name: string) => {
+    toggleDeclined(productId, true);
+    let previous: string | null = null;
+    const ok = await write(async () => {
+      previous = await data.list.declineSuggestion(productId);
+    });
+    if (!ok) {
+      toggleDeclined(productId, false);
+      return;
+    }
+    toast.show({
+      message: `${name} retiré des suggestions`,
+      action: {
+        label: 'Annuler',
+        onPress: () => {
+          toggleDeclined(productId, false);
+          void write(() => data.list.restoreDecline(productId, previous));
+        },
+      },
+    });
+  };
 
   const searchable: SearchableProduct[] = useMemo(
     () =>
@@ -431,6 +464,7 @@ export function AddPanel({ onClose }: { onClose: () => void }) {
                             data.list.acceptSuggestion(product.id, next),
                           )
                         }
+                        onDecline={() => void decline(product.id, product.name)}
                       />
                     ),
                   },

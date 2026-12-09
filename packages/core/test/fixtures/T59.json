@@ -1,0 +1,35 @@
+{
+  "id": "T59",
+  "scenario": "Achat après un refus : il s'ajoute au stock recalé, le rythme ne change pas",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    }
+  ],
+  "purchases": [
+    {
+      "productId": "lait",
+      "quantity": 2,
+      "occurredAt": "2026-10-02T09:00:00"
+    }
+  ],
+  "now": "2026-10-02T09:00:00",
+  "periodDays": 7,
+  "expected": {
+    "rates": {
+      "lait": {
+        "perDay": 1,
+        "source": "declared"
+      }
+    },
+    "states": {
+      "lait": {
+        "stock": 8,
+        "anchorAt": "2026-10-01T09:00:00",
+        "depletionDate": "2026-10-10"
+      }
+    }
+  }
+}

@@ -353,6 +353,7 @@ function Samples({ scheme }: { scheme: Scheme }) {
             suggested={2}
             quantity={null}
             onChange={() => {}}
+            onDecline={() => {}}
           />
           <Divider />
           <SuggestionRow
@@ -361,6 +362,7 @@ function Samples({ scheme }: { scheme: Scheme }) {
             suggested={1}
             quantity={1}
             onChange={() => {}}
+            onDecline={() => {}}
           />
         </RowGroup>
       </Entry>

@@ -1,0 +1,27 @@
+{
+  "id": "T56",
+  "scenario": "Suggestion refusée, sans courses depuis une période entière : elle revient",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    }
+  ],
+  "purchases": [],
+  "now": "2026-10-08T09:00:00",
+  "periodDays": 7,
+  "expected": {
+    "states": {
+      "lait": {
+        "stock": 0
+      }
+    },
+    "suggestions": [
+      {
+        "productId": "lait",
+        "quantity": 7
+      }
+    ]
+  }
+}

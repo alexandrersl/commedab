@@ -40,6 +40,7 @@ export function scenario(fixture: Fixture): Scenario {
     catalogQty: null,
     catalogPerDays: null,
     archivedAt: null,
+    declinedAt: null,
     ...product,
     declaredDaysPerUnit:
       declaredDaysPerUnit === undefined || declaredDaysPerUnit === null
@@ -86,14 +87,20 @@ export function ofProduct<T extends { productId: string }>(
   return items.filter((item) => item.productId === productId);
 }
 
+/**
+ * États des produits ; la période est celle de la fixture, 7 jours par défaut ou quand la
+ * fixture attend son refus, qu'elle vérifie sur `suggestForPeriod`.
+ */
 export function statesOf(
-  s: Pick<Scenario, 'products' | 'purchases' | 'listLines'>,
+  s: Pick<Scenario, 'fixture' | 'products' | 'purchases' | 'listLines'>,
   now: LocalDateTime,
 ): Map<string, ProductState> {
+  const { periodDays = 7, expected } = s.fixture;
+  const period = expected.invalidInput === 'periodDays' ? 7 : periodDays;
   return new Map(
     s.products.map((p) => [
       p.id,
-      productState(p, ofProduct(s.purchases, p.id), ofProduct(s.listLines, p.id), now),
+      productState(p, ofProduct(s.purchases, p.id), ofProduct(s.listLines, p.id), now, period),
     ]),
   );
 }

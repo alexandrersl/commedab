@@ -115,6 +115,18 @@ describe('liste (EF-1.3 à EF-1.5, EF-2.9 à EF-2.11)', () => {
     expect(await lines()).toMatchObject([{ quantity: 3, origin: 'manual' }]);
   });
 
+  it('refuse une suggestion puis l’annule en rendant le refus précédent (EF-2.6)', async () => {
+    const declined = async () =>
+      (await db.getOptional<{ declined_at: string | null }>('SELECT declined_at FROM product'))
+        ?.declined_at;
+    expect(await data.list.declineSuggestion(milk)).toBeNull();
+    const first = await declined();
+    expect(first).not.toBeNull();
+    expect(await data.list.declineSuggestion(milk)).toBe(first);
+    await data.list.restoreDecline(milk, null);
+    expect(await declined()).toBeNull();
+  });
+
   it('réactive un produit archivé ajouté à la liste (EF-3.5)', async () => {
     await data.products.stopBuying(milk);
     await data.list.addProduct(milk);

@@ -80,6 +80,7 @@ export function toProduct(row: Row<'product'>): ProductRecord {
     catalogQty: row.catalog_qty,
     catalogPerDays: row.catalog_per_days,
     archivedAt: localOfStored(row.archived_at),
+    declinedAt: localOfStored(row.declined_at),
     createdAt: localOfStored(text(row.created_at, 'product.created_at')),
   };
 }

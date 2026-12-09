@@ -54,6 +54,7 @@ export function checkProduct(product: Product): void {
   checkFinite(`${field}.catalogQty`, product.catalogQty);
   checkFinite(`${field}.catalogPerDays`, product.catalogPerDays);
   if (product.archivedAt !== null) checkDateTime(`${field}.archivedAt`, product.archivedAt);
+  if (product.declinedAt !== null) checkDateTime(`${field}.declinedAt`, product.declinedAt);
 }
 
 /** Achats valides ; tous du produit `productId` s'il est donné. */

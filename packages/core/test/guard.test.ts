@@ -29,6 +29,7 @@ const product: Product = {
   catalogQty: null,
   catalogPerDays: null,
   archivedAt: null,
+  declinedAt: null,
 };
 const purchase: Purchase = {
   id: 'p1',
@@ -50,6 +51,7 @@ const line: ListLine = {
 const rate: Rate = { perDay: 1 / 7, source: 'learned', intervalCount: 2 };
 const now = '2026-10-05T10:00:00';
 const products = new Map([[product.id, product]]);
+const period = 7;
 
 function rejects(run: () => unknown, field: string): void {
   expect(run).toThrow(InvalidInputError);
@@ -58,7 +60,7 @@ function rejects(run: () => unknown, field: string): void {
 
 describe('gardes des fonctions publiques', () => {
   it('accepte une entrée valide', () => {
-    expect(() => productState(product, [purchase], [line], now)).not.toThrow();
+    expect(() => productState(product, [purchase], [line], now, period)).not.toThrow();
   });
 
   it.each([
@@ -70,10 +72,10 @@ describe('gardes des fonctions publiques', () => {
     ['2026-13-01T10:00:00', 'mois inexistant'],
     ['2026-10-05T24:00:00', 'heure 24'],
   ])('refuse la date %s (%s)', (at) => {
-    rejects(() => productState(product, [purchase], [], at), 'now');
+    rejects(() => productState(product, [purchase], [], at, period), 'now');
     rejects(() => observedIntervals([{ ...purchase, occurredAt: at }]), 'purchase[p1].occurredAt');
     rejects(
-      () => productState(product, [], [{ ...line, createdAt: at }], now),
+      () => productState(product, [], [{ ...line, createdAt: at }], now, period),
       'listLine[l1].createdAt',
     );
     rejects(() => listView({ lines: [], purchases: [], openedAt: at }), 'openedAt');
@@ -81,43 +83,58 @@ describe('gardes des fonctions publiques', () => {
 
   it.each([-1, Number.NaN, Number.POSITIVE_INFINITY])('refuse la quantité achetée %s', (q) => {
     rejects(
-      () => productState(product, [{ ...purchase, quantity: q }], [], now),
+      () => productState(product, [{ ...purchase, quantity: q }], [], now, period),
       'purchase[p1].quantity',
     );
   });
 
   it('refuse un achat ou une ligne d’un autre produit', () => {
     rejects(
-      () => estimateStock(product, [{ ...purchase, productId: 'pain' }], [], rate, now),
+      () => estimateStock(product, [{ ...purchase, productId: 'pain' }], [], rate, now, period),
       'purchase[p1].productId',
     );
     rejects(
-      () => estimateStock(product, [], [{ ...line, productId: 'pain' }], rate, now),
+      () => estimateStock(product, [], [{ ...line, productId: 'pain' }], rate, now, period),
       'listLine[l1].productId',
     );
   });
 
   it.each([0, -6, Number.NaN])('refuse une taille de pack de %s', (packSize) => {
-    rejects(() => productState({ ...product, packSize }, [], [], now), 'product[lait].packSize');
+    rejects(
+      () => productState({ ...product, packSize }, [], [], now, period),
+      'product[lait].packSize',
+    );
     rejects(() => packUnits({ ...product, packSize }, 1), 'product[lait].packSize');
   });
 
   it('refuse un produit aux valeurs non finies et un rythme négatif', () => {
     rejects(
-      () => productState({ ...product, catalogQty: Number.NaN }, [], [], now),
+      () => productState({ ...product, catalogQty: Number.NaN }, [], [], now, period),
       'product[lait].catalogQty',
     );
     rejects(
-      () => productState({ ...product, contentsQty: Number.POSITIVE_INFINITY }, [], [], now),
+      () =>
+        productState({ ...product, contentsQty: Number.POSITIVE_INFINITY }, [], [], now, period),
       'product[lait].contentsQty',
     );
-    rejects(() => estimateStock(product, [], [], { ...rate, perDay: -1 }, now), 'rate.perDay');
+    rejects(
+      () => estimateStock(product, [], [], { ...rate, perDay: -1 }, now, period),
+      'rate.perDay',
+    );
   });
 
   it('refuse une période non entière, une ligne négative ou mal datée', () => {
     const list = listView({ lines: [], purchases: [], openedAt: now });
     rejects(
-      () => suggestForPeriod({ products: [], states: new Map(), periodDays: 1.5, list }),
+      () =>
+        suggestForPeriod({
+          products: [],
+          states: new Map(),
+          periodDays: 1.5,
+          list,
+          now,
+          openedAt: now,
+        }),
       'periodDays',
     );
     rejects(

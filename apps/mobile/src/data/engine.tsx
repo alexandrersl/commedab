@@ -98,22 +98,6 @@ export function EngineProvider({ children }: { children: ReactNode }) {
       own.push(line);
       linesBy.set(line.productId, own);
     }
-    const states = new Map<string, ProductState>();
-    for (const product of allProducts) {
-      try {
-        states.set(
-          product.id,
-          productState(
-            product,
-            purchasesBy.get(product.id) ?? [],
-            linesBy.get(product.id) ?? [],
-            now,
-          ),
-        );
-      } catch (fault) {
-        captureOnce(fault);
-      }
-    }
     let view = EMPTY_VIEW;
     let period = resolvePeriod([]);
     let suggestions: Suggestion[] = [];
@@ -128,17 +112,44 @@ export function EngineProvider({ children }: { children: ReactNode }) {
           openedAt,
         });
         period = resolvePeriod(view.sessions);
+      } catch (fault) {
+        captureOnce(fault);
+        broken = fault;
+        view = EMPTY_VIEW;
+      }
+    }
+    // Après la période : un refus recale le stock sur elle (specs techniques 4.4).
+    const states = new Map<string, ProductState>();
+    for (const product of allProducts) {
+      try {
+        states.set(
+          product.id,
+          productState(
+            product,
+            purchasesBy.get(product.id) ?? [],
+            linesBy.get(product.id) ?? [],
+            now,
+            period.days,
+          ),
+        );
+      } catch (fault) {
+        captureOnce(fault);
+      }
+    }
+    if (!loading && broken === null) {
+      try {
         suggestions = suggestForPeriod({
           products: allProducts,
           states,
           periodDays: period.days,
           list: view,
+          now,
+          openedAt,
         });
       } catch (fault) {
         captureOnce(fault);
         broken = fault;
         view = EMPTY_VIEW;
-        suggestions = [];
       }
     }
     const shownLines = view.lines.filter(({ state }) => state !== 'past');

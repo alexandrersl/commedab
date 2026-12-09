@@ -1,0 +1,34 @@
+{
+  "id": "T60",
+  "scenario": "Recette ajoutée juste après un refus : l'ingrédient refusé n'est pas ajouté",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    }
+  ],
+  "purchases": [],
+  "recipes": [
+    {
+      "id": "creme",
+      "ingredients": [
+        {
+          "productId": "lait",
+          "quantity": 2
+        }
+      ]
+    }
+  ],
+  "recipeRequests": [
+    {
+      "recipeId": "creme",
+      "times": 1
+    }
+  ],
+  "now": "2026-10-01T10:00:00",
+  "periodDays": 7,
+  "expected": {
+    "missing": [[]]
+  }
+}

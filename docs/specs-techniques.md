@@ -256,6 +256,7 @@ Le jeu par défaut (7.4) est créé avec le household (5.6).
 | catalog\_entry\_id, catalog\_version | text, smallint, nullables | origine catalogue (RG-8) |
 | catalog\_qty, catalog\_per\_days | numeric, smallint, nullables | rythme indicatif pour une personne, copié du catalogue à la création et jamais resynchronisé (RG-8) |
 | archived\_at | timestamptz, nullable | « Je n'en achète plus » (EF-3.5) |
+| declined\_at | timestamptz, nullable | dernier refus d'une suggestion, ancre du stock (EF-2.6, 4.4) |
 | deleted\_at | timestamptz, nullable | Supprimé, avant tout achat ou une fois archivé (EF-3.9) |
 | created\_at, updated\_at | timestamptz |  |
 
@@ -387,10 +388,15 @@ Le rythme `r` s'exprime en unités par jour. Sources par priorité (5.1 FS) :
 
 ### 4.4 Stock estimé
 
-Le stock est reconstruit depuis l'**ancre** : la plus récente des lignes d'ajout manuel du produit (`origin = manual`) non retirées, datée de son `created_at`, de valeur 0 (EF-2.10). Sans une telle ligne, l'ancre est le premier achat connu, avec une valeur de 0 ; cet achat est compté dans la somme des achats.
+Le stock est reconstruit depuis l'**ancre**, la plus récente de deux dates :
+
+- la plus récente des lignes d'ajout manuel du produit (`origin = manual`) non retirées, datée de son `created_at`, de valeur 0 (EF-2.10) ;
+- le dernier refus d'une suggestion (`product.declined_at`, EF-2.6), de valeur `r × P`, `P` étant la période de la liste (4.7) : refuser, c'est dire « j'en ai encore », au moins de quoi tenir jusqu'aux prochaines courses (T53).
+
+Sans l'une ni l'autre, l'ancre est le premier achat connu, avec une valeur de 0 ; cet achat est compté dans la somme des achats.
 
 ```
-stock(t) = max(0, Σ achats datés de l'ancre ou après − r × jours(ancre → t))
+stock(t) = max(0, valeur de l'ancre + Σ achats datés de l'ancre ou après − r × jours(ancre → t))
 ```
 
 - `r` : rythme retenu (0 si aucun).
@@ -398,16 +404,19 @@ stock(t) = max(0, Σ achats datés de l'ancre ou après − r × jours(ancre →
 - Un ajout manuel vaut 0 parce qu'on ajoute à la main ce qui manque ou va manquer ; le stock repart des achats qui le suivent (T43).
 - Une ligne d'origine suggestion ou recette n'est pas une ancre : le moteur ou la recette a demandé le produit, l'utilisateur n'a rien signalé (T45). Une ligne retirée n'est pas une ancre, y compris par le « − » à 1 du stepper : l'estimation antérieure revient (T44).
 - Un achat supprimé n'existe plus (3.2) ; `occurred_at` fait foi, pas `created_at`.
+- Un ajout manuel postérieur à un refus le remplace (T57) ; retiré, il rend la main au refus (T58). Un achat postérieur au refus s'ajoute à sa valeur (T59). Un refus ne touche pas au rythme (RG-5) ; il compte pour les recettes, dont l'ingrédient refusé n'est plus manquant (T60). Seul le dernier refus est gardé : apprendre des refus répétés demanderait leur historique.
 
 ### 4.5 Quantité suggérée
 
-Pour une période de `P` jours (4.7) à la date `t`, un produit est suggéré s'il n'est pas archivé, si `r > 0`, s'il n'a aucune ligne affichée sur la liste (4.7) et si `besoin = r × P − stock(t)` est positif. La quantité suggérée est `⌈besoin / pack_size⌉` packs (RG-2).
+Pour une période de `P` jours (4.7) à la date `t`, un produit est suggéré s'il n'est pas archivé, si `r > 0`, s'il n'a aucune ligne affichée sur la liste (4.7), si sa suggestion n'a pas été refusée récemment et si `besoin = r × P − stock(t)` est positif. La quantité suggérée est `⌈besoin / pack_size⌉` packs (RG-2).
 
 `P` est un nombre entier de jours, au moins 1 : une autre valeur est refusée par une erreur `InvalidInputError` (T25).
 
 **Arrondi au pack.** La quantité suggérée, en unités, est au moins le besoin et le dépasse de moins d'un pack : un besoin de 0,8 unité donne 1 pack de 1, un besoin de 7 bouteilles vendues par 6 donne 2 packs (T29). Arrondir vers le bas ne proposerait rien, ou trop peu.
 
 **Lignes de la liste.** Une ligne non cochée, ou cochée et encore affichée, bloque la suggestion de son produit. Une ligne retirée ou sortie de la liste ne bloque rien : un produit retiré peut être proposé aussitôt (T47).
+
+**Refus.** Un refus bloque la suggestion de son produit jusqu'à la première ouverture de l'application qui suit la fin d'une session de courses terminée après lui (T54), ou pendant `P` jours sans courses (T55, T56) : une suggestion refusée revient aux courses suivantes, pour ce qui manque alors. Sans ce délai, le stock recalé à `r × P` laisserait un besoin positif dès le lendemain.
 
 **Justification** (EF-2.5) : le moteur en rend les éléments (stock estimé, date d'épuisement prévue, source du rythme, nombre d'intervalles) ; l'écran les met en mots sans les termes « rythme » ni « stock » (ENF-8). Exemple : « Il t'en reste environ 2, fini vers le 24 oct. · d'après tes 4 derniers achats ».
 
@@ -488,6 +497,14 @@ Les tests sont écrits avant le moteur, sous forme de fixtures JSON (produits, a
 | T50 | Recette ajoutée une fois, comptée deux fois, puis retirée (4.6) | manque doublé, puis lignes ramenées à zéro et retirées |
 | T51 | Recette avec deux lignes dont une cochée, recette à laquelle rien ne manquait, avant et après les courses suivantes (4.7) | 1 sur 2 ; pleine ; disparues à l'ouverture qui suit les courses |
 | T52 | Rythmes saisis par jour, par semaine et par mois, et rythmes affichés (4.3) | 5 par semaine → 1,4 jour par unité, relu 5 / semaine ; rythme déclaré de 1,4 jour par unité : r = 5/7 ; 1 par 42 jours affiché 1 / mois |
+| T53 | Suggestion refusée, relue une demi-heure après (4.4, 4.5) | stock = r × P, épuisement à la fin de la période ; pas suggérée |
+| T54 | Refus, puis courses terminées avant l'ouverture (4.5) | suggérée de nouveau, pour ce qui manque |
+| T55 | Refus, sans courses, six jours plus tard sur une période de 7 (4.5) | pas suggérée |
+| T56 | Refus, sans courses, une période plus tard (4.5) | suggérée pour toute la période |
+| T57 | Ajout manuel après un refus (4.4) | ancre à 0 sur l'ajout |
+| T58 | Ajout manuel après un refus, puis retiré (4.4) | l'ancre du refus revient |
+| T59 | Achat après un refus (4.4) | ajouté à r × P ; rythme inchangé |
+| T60 | Recette ajoutée juste après le refus d'un ingrédient (4.6) | ingrédient non manquant |
 
 Propriétés vérifiées en complément : le moteur est idempotent (deux appels identiques donnent le même résultat), le stock n'est jamais négatif, la quantité suggérée est nulle dès que le stock couvre la période, et une suggestion dépasse le besoin de moins d'un pack.
 

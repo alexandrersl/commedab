@@ -1,0 +1,24 @@
+{
+  "id": "T53",
+  "scenario": "Suggestion refusée, relue une demi-heure après : stock recalé sur la période, pas suggérée",
+  "products": [
+    {
+      "id": "lait",
+      "declaredDaysPerUnit": 1,
+      "declinedAt": "2026-10-01T09:00:00"
+    }
+  ],
+  "purchases": [],
+  "now": "2026-10-01T09:30:00",
+  "periodDays": 7,
+  "expected": {
+    "states": {
+      "lait": {
+        "stock": 7,
+        "anchorAt": "2026-10-01T09:00:00",
+        "depletionDate": "2026-10-08"
+      }
+    },
+    "suggestions": []
+  }
+}
